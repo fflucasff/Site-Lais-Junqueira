@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Site institucional — Dra. Laís Junqueira • Dermatologia" />
+  <title>Dra. Laís Junqueira • Dermatologia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./assets/img/imagem_5.jpg" />
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="#topo" aria-label="Ir para o topo">
+        <img class="brand__logo" src="./assets/img/imagem_5.jpg" alt="Logo — Dra. Laís Junqueira" />
+        <div class="brand__text">
+          <span class="brand__name">Dra. Laís Junqueira</span>
+          <span class="brand__role">Dermatologia • CRM-MG 97910</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" data-nav-toggle aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" data-nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#pele-lapidada">Pele Lapidada</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#online">Consulta Online</a>
+        <a href="#faq">Dúvidas</a>
+        <a class="btn btn--small" href="#contato" data-open-agendar>Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section id="topo" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Dermatologia • Estética • Saúde da pele</p>
+          <h1>Confiança no espelho. Pele com estratégia — e naturalidade.</h1>
+          <p class="lead">
+            Atendimento com foco em avaliação clínica, prevenção e tratamentos personalizados,
+            com orientação objetiva e acompanhamento conforme indicação.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn" href="#contato" data-open-agendar data-mode="online">Agendar avaliação</a>
+            <a class="btn btn--ghost" href="#servicos">Ver serviços</a>
+          </div>
+
+          <div class="hero__badges">
+            <div class="badge">
+              <span class="badge__title">Clareza</span>
+              <span class="badge__text">Comunicação objetiva e plano terapêutico bem definido.</span>
+            </div>
+            <div class="badge">
+              <span class="badge__title">Naturalidade</span>
+              <span class="badge__text">Resultados harmônicos, com foco em segurança e equilíbrio.</span>
+            </div>
+            <div class="badge">
+              <span class="badge__title">Acompanhamento</span>
+              <span class="badge__text">Seguimento orientado conforme necessidade clínica.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <div class="media-card">
+            <img class="media-card__img" src="./assets/img/imagem_3.jpg" alt="Foto profissional da médica" />
+            <div class="media-card__overlay">
+              <span class="pill">Dra. Laís Junqueira</span>
+              <span class="pill pill--muted">Dermatologia</span>
+            </div>
+          </div>
+
+          <div class="media-mini">
+            <img src="./assets/img/imagem_2.jpg" alt="Retrato em preto e branco" />
+            <div>
+              <p class="media-mini__title">Atendimento técnico e individualizado</p>
+              <p class="media-mini__text">Avaliação, conduta e acompanhamento alinhados ao seu objetivo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="sobre" class="section">
+      <div class="container split">
+        <div class="split__media">
+          <div class="frame">
+            <img src="./assets/img/imagem_6.jpg" alt="Foto profissional em estúdio" />
+          </div>
+        </div>
+
+        <div class="split__copy">
+          <h2>Sobre</h2>
+          <p>
+            Sou a <strong>Dra. Laís Junqueira</strong> (CRM-MG 97910), médica com atuação em Dermatologia clínica e estética.
+            O atendimento é <strong>individualizado</strong>, com plano estruturado, linguagem acessível e prioridade para <strong>segurança</strong>,
+            <strong>naturalidade</strong> e <strong>consistência de resultados</strong>.
+          </p>
+
+          <p class="muted">
+            Atendimento presencial em <strong>Conceição do Rio Verde – MG</strong> e <strong>consulta online</strong> para pacientes de outras localidades.
+          </p>
+
+          <div class="chips">
+            <span class="chip">Dermatologia Clínica</span>
+            <span class="chip">Dermatologia Estética</span>
+            <span class="chip">Procedimentos</span>
+            <span class="chip">Rotina de cuidados</span>
+          </div>
+
+          <div class="callout">
+            <div class="callout__icon" aria-hidden="true">✦</div>
+            <div class="callout__text">
+              <strong>Diretriz clínica:</strong> condutas baseadas em avaliação, indicação e planejamento.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicos" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2>Serviços</h2>
+          <p class="muted">
+            Atuação em dermatologia clínica e estética, com abordagem individualizada e orientação por etapas.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 6 6 9 6 12a6 6 0 0 0 12 0c0-3-2-6-6-10Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Dermatologia Clínica</h3>
+            <p>Acne, rosácea, manchas, dermatites, queda de cabelo e avaliação global da pele.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 14c2.5-1 4-3 5-6 1 3 2.5 5 5 6-2.5 1-4 3-5 6-1-3-2.5-5-5-6Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Procedimentos Faciais</h3>
+            <p>Planejamento estético com foco em harmonia, estrutura e naturalidade.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 20h12M8 16V6a4 4 0 0 1 8 0v10" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Rotina de Cuidados</h3>
+            <p>Estruturação da rotina com orientação de uso, frequência e objetivos por etapa.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12h6" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Manchas & Melasma</h3>
+            <p>Plano de tratamento e manutenção, incluindo fotoproteção e acompanhamento.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12c3-6 11-6 14 0-3 6-11 6-14 0Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Rejuvenescimento</h3>
+            <p>Estratégia por fases: textura, qualidade de pele, firmeza e prevenção.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.5 7-11a7 7 0 0 0-14 0c0 6.5 7 11 7 11Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Consulta & Seguimento</h3>
+            <p>Avaliação, conduta e revisão conforme indicação e evolução do caso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELE LAPIDADA -->
+    <section id="pele-lapidada" class="section">
+      <div class="container split split--reverse">
+        <div class="split__media">
+          <div class="frame">
+            <img src="./assets/img/imagem_9.jpg" alt="Rotina de cuidados com a pele" />
+          </div>
+        </div>
+
+        <div class="split__copy">
+          <h2>Protocolo Pele Lapidada</h2>
+          <p>
+            Indicado para quem busca <strong>rotina de cuidados estruturada</strong>, com orientação clara e um plano personalizado
+            baseado na avaliação do seu caso (queixas, histórico, objetivos e particularidades da pele).
+          </p>
+
+          <div class="list">
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Consulta online e avaliação direcionada</strong>
+                <p class="muted">Entendimento das queixas e definição do objetivo terapêutico.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Rotina individualizada (dia e noite)</strong>
+                <p class="muted">Estrutura de cuidados com lógica por etapas e objetivos.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Guia completo de skincare</strong>
+                <p class="muted">Aplicação, frequência, combinações e ajustes conforme evolução.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Orientações complementares conforme necessidade</strong>
+                <p class="muted">Recomendações específicas podem ser incluídas conforme indicação clínica.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Acompanhamento por WhatsApp</strong>
+                <p class="muted">Suporte para dúvidas e alinhamentos dentro do período informado na triagem.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+            <a class="btn" href="#contato" data-open-agendar data-mode="online">Solicitar avaliação</a>
+            <a class="btn btn--ghost" href="#online">Como funciona a consulta online</a>
+          </div>
+
+          <p class="tiny muted" style="margin-top:12px;">
+            Informações e encaminhamentos finais são definidos após a avaliação, conforme o quadro clínico e os objetivos do paciente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="resultados" class="section section--alt">
+      <div class="container split">
+        <div class="split__media">
+          <div class="frame">
+            <img src="./assets/img/imagem_10.jpg" alt="Imagem ilustrativa de resultados" />
+          </div>
+          <p class="tiny muted">
+            Observação: publicações de casos clínicos e imagens seguem critérios éticos, autorização e diretrizes aplicáveis.
+          </p>
+        </div>
+
+        <div class="split__copy">
+          <h2>Resultados</h2>
+          <p>
+            Resultados dependem de avaliação individual, indicação adequada e adesão ao plano.
+            O objetivo é previsibilidade, segurança e evolução consistente.
+          </p>
+
+          <div class="list">
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Planejamento por etapas</strong>
+                <p class="muted">Definição de prioridades e sequência de condutas.</p>
+              </div>
+            </div>
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Harmonia e naturalidade</strong>
+                <p class="muted">Propostas compatíveis com o seu perfil e objetivo.</p>
+              </div>
+            </div>
+            <div class="list__item">
+              <span class="list__bullet">✓</span>
+              <div>
+                <strong>Manutenção e acompanhamento</strong>
+                <p class="muted">Orientações para sustentação do resultado ao longo do tempo.</p>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn" href="#contato" data-open-agendar>Agendar avaliação</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="galeria" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Galeria</h2>
+          <p class="muted">Seleção de imagens institucionais. Clique para ampliar.</p>
+        </div>
+
+        <div class="gallery" data-gallery>
+          <button class="gallery__item" data-img="./assets/img/imagem_1.jpg" aria-label="Abrir imagem 1">
+            <img src="./assets/img/imagem_1.jpg" alt="Imagem institucional 1" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_2.jpg" aria-label="Abrir imagem 2">
+            <img src="./assets/img/imagem_2.jpg" alt="Imagem institucional 2" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_3.jpg" aria-label="Abrir imagem 3">
+            <img src="./assets/img/imagem_3.jpg" alt="Imagem institucional 3" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_4.jpg" aria-label="Abrir imagem 4">
+            <img src="./assets/img/imagem_4.jpg" alt="Imagem institucional 4" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_7.jpg" aria-label="Abrir imagem 7">
+            <img src="./assets/img/imagem_7.jpg" alt="Imagem institucional 7" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_8.jpg" aria-label="Abrir imagem 8">
+            <img src="./assets/img/imagem_8.jpg" alt="Imagem institucional 8" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_9.jpg" aria-label="Abrir imagem 9">
+            <img src="./assets/img/imagem_9.jpg" alt="Imagem institucional 9" loading="lazy" />
+          </button>
+          <button class="gallery__item" data-img="./assets/img/imagem_10.jpg" aria-label="Abrir imagem 10">
+            <img src="./assets/img/imagem_10.jpg" alt="Imagem institucional 10" loading="lazy" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLINE -->
+    <section id="online" class="section section--alt">
+      <div class="container split">
+        <div class="split__media">
+          <div class="frame">
+            <img src="./assets/img/imagem_7.jpg" alt="Consulta online" />
+          </div>
+        </div>
+
+        <div class="split__copy">
+          <h2>Consulta Online: como funciona</h2>
+          <p class="muted">Fluxo estruturado, com orientação clara do início ao acompanhamento.</p>
+
+          <div class="list">
+            <div class="list__item">
+              <span class="list__bullet">1</span>
+              <div>
+                <strong>Triagem inicial</strong>
+                <p class="muted">Coleta de informações e direcionamento para a melhor modalidade de atendimento.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">2</span>
+              <div>
+                <strong>Agendamento</strong>
+                <p class="muted">Definição de data e horário conforme disponibilidade.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">3</span>
+              <div>
+                <strong>Consulta por videochamada</strong>
+                <p class="muted">Avaliação, hipóteses diagnósticas e definição de conduta conforme indicação.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">4</span>
+              <div>
+                <strong>Plano terapêutico e rotina de cuidados</strong>
+                <p class="muted">Orientações objetivas, com estrutura por etapas e metas.</p>
+              </div>
+            </div>
+
+            <div class="list__item">
+              <span class="list__bullet">5</span>
+              <div>
+                <strong>Acompanhamento</strong>
+                <p class="muted">Suporte para dúvidas e ajustes conforme período e indicação informados.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+            <a class="btn" href="#contato" data-open-agendar data-mode="online">Agendar consulta online</a>
+            <a class="btn btn--ghost" href="#contato" data-open-agendar data-mode="presencial">Agendar presencial (CRV)</a>
+          </div>
+
+          <p class="tiny muted" style="margin-top:12px;">
+            Informações específicas (incluindo valores, quando aplicável) são definidas após avaliação e triagem.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Dúvidas frequentes</h2>
+          <p class="muted">Informações essenciais para orientar seu atendimento.</p>
+        </div>
+
+        <div class="faq" data-faq>
+          <details class="faq__item">
+            <summary>Como funciona o agendamento?</summary>
+            <p>O agendamento é realizado via WhatsApp. Após a escolha da modalidade (online ou presencial), a equipe orienta a confirmação de horário e os próximos passos.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Em quanto tempo é possível observar resultados?</summary>
+            <p>O tempo de resposta varia conforme o quadro e a conduta indicada. Durante a consulta, são alinhadas expectativas e etapas do plano terapêutico.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Há retorno ou revisão?</summary>
+            <p>As orientações sobre retorno, revisão e acompanhamento são informadas conforme o tipo de atendimento e a necessidade do caso.</p>
+          </details>
+          <details class="faq__item">
+            <summary>É possível realizar procedimentos sem consulta?</summary>
+            <p>A avaliação prévia é recomendada para garantir indicação adequada, segurança e planejamento individual.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (SEM FORMULÁRIO) -->
+    <section id="contato" class="section section--alt">
+      <div class="container contact">
+        <div class="contact__copy">
+          <h2>Agendamento e contato</h2>
+          <p class="muted">
+            Para agendar atendimento, utilize os canais oficiais abaixo. O contato é realizado diretamente via WhatsApp ou e-mail.
+          </p>
+
+          <div class="contact__actions">
+            <a class="btn" href="#contato" data-open-agendar data-mode="online">Agendar consulta online</a>
+            <a class="btn btn--ghost" href="#contato" data-open-agendar data-mode="presencial">Agendar presencial (CRV)</a>
+          </div>
+
+          <div class="contact__actions" style="margin-top:12px;">
+            <a class="btn btn--ghost" href="https://wa.me/5535997090192" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a class="btn btn--ghost" href="mailto:contato@seudominio.com">E-mail</a>
+          </div>
+
+          <div class="contact__meta">
+            <div class="meta">
+              <span class="meta__label">Atendimento presencial</span>
+              <span class="meta__value">Conceição do Rio Verde – MG</span>
+            </div>
+            <div class="meta">
+              <span class="meta__label">Modalidade</span>
+              <span class="meta__value">Presencial e Consulta Online</span>
+            </div>
+            <div class="meta">
+              <span class="meta__label">Horário</span>
+              <span class="meta__value">Seg–Sex • 09:00–18:00</span>
+            </div>
+            <div class="meta">
+              <span class="meta__label">Instagram</span>
+              <span class="meta__value"><a href="https://instagram.com/junqueira_laiss" target="_blank" rel="noreferrer">@junqueira_laiss</a></span>
+            </div>
+          </div>
+
+          <noscript>
+            <p class="tiny muted" style="margin-top:12px;">
+              Observação: seu navegador está com JavaScript desativado. Use os botões de WhatsApp/E-mail acima para contato.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="./assets/img/imagem_5.jpg" alt="Logo" />
+        <div>
+          <strong>Dra. Laís Junqueira</strong>
+          <div class="muted">Dermatologia</div>
+        </div>
+      </div>
+
+      <div class="footer__links">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#pele-lapidada">Pele Lapidada</a>
+        <a href="#contato">Agendamento</a>
+      </div>
+
+      <div class="footer__note tiny muted">
+        <p>© <span data-year></span> • Dra. Laís Junqueira. Todos os direitos reservados.</p>
+        <p>Conteúdo informativo. Para avaliação e conduta individual, agende consulta.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating" href="https://wa.me/5535997090192" target="_blank" rel="noreferrer" aria-label="Chamar no WhatsApp">
+    <span aria-hidden="true">✆</span>
+    WhatsApp
+  </a>
+
+  <!-- Modal Agendar -->
+  <div class="modal" data-agendar hidden>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Agendamento">
+      <button class="modal__close" data-agendar-close aria-label="Fechar">×</button>
+
+      <div class="modal__step" data-step="root">
+        <h3>Agendamento</h3>
+        <p class="muted">Selecione a modalidade de atendimento:</p>
+
+        <div class="modal__actions">
+          <button class="btn" type="button" data-step-to="online">Consulta Online</button>
+          <button class="btn btn--ghost" type="button" data-step-to="presencial">Presencial</button>
+        </div>
+      </div>
+
+      <div class="modal__step" data-step="presencial" hidden>
+        <h3>Agendamento presencial</h3>
+        <p class="muted">Local de atendimento:</p>
+
+        <div class="modal__actions">
+          <a class="btn" href="https://wa.me/5535997090192?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20presencial%20em%20Conceição%20do%20Rio%20Verde%20-%20MG.">
+            Conceição do Rio Verde – MG
+          </a>
+        </div>
+
+        <button class="linklike" type="button" data-step-back>Voltar</button>
+      </div>
+
+      <div class="modal__step" data-step="online" hidden>
+        <h3>Agendamento online</h3>
+        <p class="muted">Contato via WhatsApp com mensagem pré-preenchida:</p>
+
+        <div class="modal__actions">
+          <a class="btn" href="https://wa.me/5535997090192?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20online%20com%20a%20Dra.%20Laís%20Junqueira.">
+            Iniciar atendimento no WhatsApp
+          </a>
+        </div>
+
+        <button class="linklike" type="button" data-step-back>Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lightbox__close" data-lightbox-close aria-label="Fechar">×</button>
+    <img class="lightbox__img" data-lightbox-img alt="Imagem ampliada" />
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
