@@ -145,14 +145,23 @@ O atendimento presencial acontece na **Clínica Bem Star, Rua José de Mattos
 Junqueira, 108, Centro, Conceição do Rio Verde, MG**. O endereço aparece no cartão de
 localização da seção “Como agendar”, na resposta correspondente do FAQ e no JSON-LD.
 
-### Por que o mapa não é incorporado
+### O mapa do cartão de localização
 
-O Google Maps resolve o endereço, mas exibe o aviso “O local mostrado não é preciso” para
-esse ponto. Por isso o cartão usa um **link de busca** com o endereço completo, em vez de
-fixar um pino em coordenada que o próprio Google não confirma. A decisão também evita
-embutir um iframe de terceiro que carregaria scripts e cookies sem passar pelo
-consentimento adotado no site. Se o ponto for confirmado no Google Maps, por exemplo com
-um perfil de empresa verificado, o cartão pode passar a exibir o mapa embutido.
+O cartão exibe o mapa do Google embutido, por `iframe`, usando a URL de busca com o
+endereço completo (`/maps?q=...&output=embed`), sem chave de API. O iframe tem
+`loading="lazy"`, `title` descritivo e altura contida: cerca de 190 px no celular e
+330 px ou mais ao lado do texto no desktop, para não dominar a página.
+
+Dois pontos a considerar:
+
+- O Google exibe o aviso “O local mostrado não é preciso” para esse endereço. O mapa
+  mostra a rua certa, mas o pino pode não cair exatamente na porta. Criar um perfil de
+  empresa verificado no Google resolveria isso e melhoraria a busca local.
+- O `iframe` carrega scripts e cookies do Google quando o visitante rola até o cartão,
+  **sem passar pelo aviso de consentimento** usado para o Clarity. Isso está declarado na
+  política de privacidade. Se quiser rigor maior, troque o `iframe` por uma imagem de
+  prévia com botão “carregar mapa”, de modo que nada do Google seja requisitado antes do
+  clique.
 
 Itens que dependem de confirmação da médica antes de serem adicionados:
 
