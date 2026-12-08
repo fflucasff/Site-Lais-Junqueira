@@ -1,5 +1,5 @@
 /* ============================================================
-   Dra. Laís Junqueira — styles.css
+   Dra. Laís Junqueira, styles.css
    1. Tokens · 2. Base · 3. Tipografia · 4. Botões
    5. Header · 6. Hero · 7. Tese · 8. Sobre · 9. Atendimentos
    10. Pele Lapidada · 11. Agendamento · 12. Conteúdo
@@ -15,7 +15,7 @@
   --ink:#2A2320;
   --ink-2:#6E635D;          /* 5.8:1 sobre --bg */
   --accent:#B08968;         /* só gráfico: linhas, bordas */
-  --accent-ink:#8C6239;     /* 5.3:1 — para texto */
+  --accent-ink:#8C6239;     /* 5.3:1, contraste para texto */
   --deep:#4A3730;
   --on-deep:#F3EDE8;
   --on-deep-2:rgba(243,237,232,.74);
@@ -233,10 +233,37 @@ strong{font-weight:600}
 .passos h3{font-size:var(--t-md);font-family:var(--sans);font-weight:600;letter-spacing:0;margin-bottom:.2rem}
 .passos p{font-size:var(--t-sm);color:var(--ink-2);max-width:44ch}
 .agenda__acts{margin-top:2rem}
-.agenda__local{margin-top:1.5rem;padding-left:1rem;scroll-margin-top:5.5rem;border-left:2px solid var(--line);font-size:var(--t-sm);font-style:normal;color:var(--ink-2)}
-.agenda__local strong{color:var(--ink)}
-.agenda__local a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:.2em}
 .agenda__fig img{width:100%;border-radius:var(--r)}
+
+/* Cartao de localizacao */
+.local{
+  display:grid;gap:0;margin-top:clamp(2.5rem,2rem + 2.5vw,4rem);
+  scroll-margin-top:6rem;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+}
+.local__info{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.5rem,1.2rem + 1.4vw,2.5rem)}
+.local__kicker{
+  font-size:var(--t-xs);font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent-ink);margin-bottom:.7rem;
+}
+.local__nome{font-size:clamp(1.5rem,1.3rem + 1vw,2rem);margin-bottom:.6rem}
+.local__end{font-style:normal;font-size:var(--t-md);line-height:1.65;color:var(--ink-2)}
+.local__acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;width:100%;max-width:26rem}
+.local__acts .btn{flex:1 1 100%}
+@media (min-width:430px){.local__acts .btn{flex:0 1 auto}}
+.local__mapa svg{width:19px;height:19px;flex:none}
+.local__arte{
+  position:relative;min-height:190px;order:-1;
+  color:var(--accent);background:var(--sand);
+  border-bottom:1px solid var(--line);
+}
+.local__arte svg{position:absolute;inset:0;width:100%;height:100%}
+
+@media (min-width:760px){
+  .local{grid-template-columns:1.15fr .85fr;align-items:stretch}
+  .local__info{justify-content:center}
+  .local__arte{order:0;min-height:100%;border-bottom:0;border-left:1px solid var(--line)}
+}
 
 /* ---------- 12. CONTEÚDO ---------- */
 .posts{display:grid;gap:1.1rem}

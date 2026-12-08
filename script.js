@@ -1,26 +1,29 @@
 /* ============================================================
-   Dra. Laís Junqueira — script.js
+   Dra. Laís Junqueira, script.js
 
    ┌──────────────────────────────────────────────────────────┐
-   │ CONFIGURAÇÃO — todos os dados editáveis ficam aqui.      │
+   │ CONFIGURAÇÃO: todos os dados editáveis ficam aqui.       │
    └──────────────────────────────────────────────────────────┘
 ============================================================ */
 
 const CONFIG = {
   // Identificação profissional. Verificada no portal do CRM-MG:
-  // Laís Silveira Junqueira — CRM 97910/MG — situação regular —
+  // Laís Silveira Junqueira, CRM 97910/MG, situação regular,
   // "Médico sem especialidade registrada" (sem RQE).
   // Por isso o site usa "Médica", nunca "dermatologista" ou equivalente.
   nome: "Dra. Laís Junqueira",
   titulo: "Médica",
   crm: "CRM-MG 97910",
 
-  cidade: "Conceição do Rio Verde — MG",
+  cidade: "Conceição do Rio Verde, MG",
 
   // WhatsApp confirmado em linktr.ee/laisjunqueira (DDI + DDD + número)
   whatsapp: "5535997090192",
 
   // Mensagem neutra: não pede sintomas nem dados de saúde.
+  // O index.html traz este mesmo link escrito nos botões, como reserva para quem
+  // navega sem JavaScript. Ao mudar o número ou a mensagem aqui, atualize também
+  // os href dos elementos com data-wa no HTML.
   mensagem: "Olá! Vim pelo site e gostaria de informações sobre agendamento de consulta.",
 
   instagram: "https://www.instagram.com/dra.laisjunqueira/",

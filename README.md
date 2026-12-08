@@ -1,4 +1,4 @@
-# Site — Dra. Laís Junqueira
+# Site da Dra. Laís Junqueira
 
 Site institucional estático em HTML, CSS e JavaScript, sem dependências de execução
 ou etapa de build. O GitHub guarda o código, o histórico e a documentação.
@@ -16,12 +16,12 @@ A identificação exibida no site foi conferida na busca pública do CRM-MG:
 | Campo | Valor |
 |---|---|
 | Nome | Laís Silveira Junqueira |
-| Registro | CRM 97910/MG — inscrição principal, situação **regular** |
+| Registro | CRM 97910/MG, inscrição principal, situação **regular** |
 | Especialidade | **Médico sem especialidade registrada** (não há RQE) |
 | Graduação | Faculdade de Ciências Médicas e da Saúde de Juiz de Fora |
 
 Por isso o site identifica a profissional **sempre** como
-**Dra. Laís Junqueira · Médica · CRM-MG 97910** — nome, a palavra *Médica* e o número do
+**Dra. Laís Junqueira · Médica · CRM-MG 97910**, ou seja, nome, a palavra *Médica* e o número do
 CRM, conforme o art. 4º, I da Resolução CFM 2.336/2023, presentes na página principal
 (art. 6º), no cabeçalho, na abertura e no rodapé.
 
@@ -59,6 +59,13 @@ saúde**:
 
 > “Olá! Vim pelo site e gostaria de informações sobre agendamento de consulta.”
 
+### Links de WhatsApp
+
+Cada botão com `data-wa` já traz no HTML o link completo do WhatsApp, para funcionar
+mesmo sem JavaScript. O `script.js` reescreve esses `href` a partir de `CONFIG` ao
+carregar a página, então `CONFIG` continua sendo a fonte da verdade. Ao mudar o número
+ou a mensagem, atualize os dois lugares.
+
 ## Microsoft Clarity
 
 Projeto: `zpnz77jxky`. Integração no fim de `script.js`; GA4 e GTM continuam vazios.
@@ -91,9 +98,9 @@ Referências:
 
 ## Imagens
 
-Os originais do ensaio têm 10–20 MB cada e **não são versionados**. O que está no
+Os originais do ensaio têm de 10 a 20 MB cada e **não são versionados**. O que está no
 repositório são derivados gerados a partir deles: recorte de enquadramento,
-redimensionamento e compressão — sem filtro, sem suavização de pele e sem alteração de
+redimensionamento e compressão, sem filtro, sem suavização de pele e sem alteração de
 cor ou proporção.
 
 | Arquivo | Origem | Onde aparece |
@@ -108,7 +115,7 @@ cor ou proporção.
 Cada imagem tem três larguras em WebP, servidas por `srcset`/`sizes`, mais um JPEG de
 fallback, com exceção do cartão de compartilhamento.
 
-Para trocar uma foto, gere os derivados nas mesmas larguras e mantenha os nomes — o HTML
+Para trocar uma foto, gere os derivados nas mesmas larguras e mantenha os nomes, porque o HTML
 não precisa de alteração.
 
 O cabeçalho e os ícones de navegador usam o monograma do arquivo de marca
@@ -125,7 +132,7 @@ O Instagram é acessado quando a pessoa abre o link.
   “DS FOTOGRAFIA”**. Não podem ser usadas, e remover a marca d’água não é alternativa:
   o caminho é pedir os arquivos licenciados ao fotógrafo.
 - Havia uma **foto de antes e depois de uma paciente**. O capítulo XII do Manual de
-  Publicidade Médica não permite publicar resultado ou antes/depois de forma isolada —
+  Publicidade Médica não permite publicar resultado ou antes/depois de forma isolada:
   a divulgação educativa exige um conjunto de quatro etapas, com imagens de pelo menos
   quatro pacientes diferentes, autorização de cada um e descrição de possíveis
   complicações. A foto saiu do site.
@@ -134,18 +141,27 @@ O Instagram é acessado quando a pessoa abre o link.
 
 ## Pendências
 
-O endereço do atendimento presencial informado para o site é **Rua José de Mattos
-Junqueira, 108, Centro, Conceição do Rio Verde — MG**. O endereço aparece na seção
-“Como agendar”, no link para o mapa e no JSON-LD.
+O atendimento presencial acontece na **Clínica Bem Star, Rua José de Mattos
+Junqueira, 108, Centro, Conceição do Rio Verde, MG**. O endereço aparece no cartão de
+localização da seção “Como agendar”, na resposta correspondente do FAQ e no JSON-LD.
+
+### Por que o mapa não é incorporado
+
+O Google Maps resolve o endereço, mas exibe o aviso “O local mostrado não é preciso” para
+esse ponto. Por isso o cartão usa um **link de busca** com o endereço completo, em vez de
+fixar um pino em coordenada que o próprio Google não confirma. A decisão também evita
+embutir um iframe de terceiro que carregaria scripts e cookies sem passar pelo
+consentimento adotado no site. Se o ponto for confirmado no Google Maps, por exemplo com
+um perfil de empresa verificado, o cartão pode passar a exibir o mapa embutido.
 
 Itens que dependem de confirmação da médica antes de serem adicionados:
 
-1. **Nome da clínica.** O perfil mostra um espaço de atendimento identificado como
-   “Clínica Bem Star”. O site **não** o nomeia: o art. 5º da Resolução CFM 2.336/2023
-   exige, para divulgar estabelecimento, o número de cadastro dele no CRM e o nome e CRM
-   do diretor técnico-médico. Com esses dados em mãos, a menção pode ser incluída.
+1. **Identificação do estabelecimento.** O nome “Clínica Bem Star” é exibido a pedido da
+   profissional. Para divulgação de estabelecimento, o art. 5º da Resolução CFM 2.336/2023
+   pede o número de cadastro da clínica no CRM e o nome e CRM do diretor técnico-médico.
+   Reúna esses dados e avalie incluí-los junto ao cartão de localização.
 2. **Horários de atendimento.** Não publicados.
-3. **Valores.** O FAQ informa que são passados no contato — nenhum valor é citado.
+3. **Valores.** O FAQ informa que são passados no contato, e nenhum valor é citado.
 4. **Convênios.** Nenhuma afirmação foi feita, em nenhum sentido.
 5. **Formação complementar.** Só consta a graduação, que é dado oficial do CRM. Cursos e
    pós-graduações só entram com comprovação e cadastro no CRM; sem RQE, a nomenclatura
@@ -157,7 +173,7 @@ Itens que dependem de confirmação da médica antes de serem adicionados:
 A identificação no perfil está correta hoje (“Dra. Laís Junqueira | Médica | CRM/MG
 97910”, repetida na assinatura dos posts recentes). Porém **uma publicação de agosto de
 2025 está assinada “Dermatologia & Cosmetologia”**, o que não corresponde ao registro no
-CRM. Vale revisar e corrigir essa postagem — é uma pendência do perfil, não do site.
+CRM. Vale revisar e corrigir essa postagem, que é uma pendência do perfil, não do site.
 
 ---
 
@@ -239,6 +255,8 @@ em HTTPS sem `www`, com `?teste=1`.
 - [ ] Imagens novas convertidas para WebP com `width`/`height` e `alt` descritivo
 - [ ] `canonical`, `og:url`, `robots.txt` e `sitemap.xml` com a URL correta
 - [ ] Testar menu, FAQ e CTA no celular; navegar a página inteira pelo teclado
+- [ ] Nenhum travessão longo ou médio como pontuação; usar vírgula, dois-pontos ou frases separadas
+- [ ] Cartão de localização com nome, endereço, link do mapa e CTA separados
 
 ### Reverter uma publicação
 
