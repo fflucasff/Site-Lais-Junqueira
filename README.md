@@ -20,9 +20,15 @@ isolado e exige quatro elementos juntos:
 3. imagens de depois dos mesmos pacientes;
 4. descrição de possíveis resultados insatisfatórios e complicações.
 
-Os quatro estão na seção. As imagens receberam apenas redimensionamento e compressão:
-sem filtro, sem retoque, sem suavização de pele e sem ajuste de iluminação, como a norma
-determina.
+Os quatro estão na seção. As imagens receberam apenas corte, redimensionamento e
+compressão: sem filtro, sem retoque, sem suavização de pele e sem ajuste de iluminação,
+como a norma determina.
+
+Cada caso é um par lado a lado, antes à esquerda e depois à direita, em dois arquivos
+separados (`caso-<região>-antes-*.webp` e `caso-<região>-depois-*.webp`). O material
+chegou com as duas fotos empilhadas num arquivo só; o corte foi feito na metade exata da
+altura, sem mexer em mais nada. Lado a lado a comparação se lê de uma vez, e o cartão
+fica com menos de metade da altura que tinha empilhado.
 
 **Condições que precisam continuar verdadeiras:**
 

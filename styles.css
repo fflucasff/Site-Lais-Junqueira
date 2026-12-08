@@ -297,19 +297,18 @@ strong{font-weight:600}
   margin:0;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--r);overflow:hidden;
 }
-.caso__par{position:relative}
+.caso__par{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.caso__lado{background:var(--sand)}
 .caso img{display:block;width:100%;height:auto}
 .caso__rotulo{
-  position:absolute;left:.6rem;
-  padding:.2rem .6rem;border-radius:2px;
-  background:rgba(44,37,32,.72);color:#fff;
-  font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  display:block;padding:.5rem .4rem .55rem;
+  background:var(--surface);color:var(--ink-2);
+  font-size:.64rem;font-weight:600;letter-spacing:.14em;
+  text-align:center;text-transform:uppercase;
 }
-.caso__rotulo--antes{top:.6rem}
-.caso__rotulo--depois{top:calc(50% + .6rem)}
 .caso figcaption{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.1rem 1.15rem}
-.caso strong{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.2}
-.caso span{font-size:var(--t-sm);color:var(--ink-2)}
+.caso figcaption strong{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.2}
+.caso figcaption span{font-size:var(--t-sm);color:var(--ink-2)}
 .casos__aviso{
   margin-top:clamp(1.75rem,1.4rem + 1.4vw,2.75rem);
   padding:clamp(1.4rem,1.15rem + 1vw,2.1rem);
