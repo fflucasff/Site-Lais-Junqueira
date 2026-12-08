@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fflucasff.github.io/Site-Lais-Junqueira/sitemap.xml
+Sitemap: https://dralaisjunqueira.com.br/sitemap.xml

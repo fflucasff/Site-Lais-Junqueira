@@ -1,0 +1,6 @@
+# A opção Forçar HTTPS do hPanel atende o domínio sem www.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.dralaisjunqueira\.com\.br\.?(:[0-9]+)?$ [NC]
+# THE_REQUEST preserva os caracteres já codificados no caminho.
+RewriteCond %{THE_REQUEST} ^[^[:space:]]+[[:space:]]+(/[^?[:space:]]*)
+RewriteRule ^ https://dralaisjunqueira.com.br%1 [R=301,L,NE]

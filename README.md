@@ -1,10 +1,11 @@
 # Site — Dra. Laís Junqueira
 
-Site institucional estático (HTML + CSS + JavaScript, sem dependências e sem build),
-publicado no GitHub Pages.
+Site institucional estático em HTML, CSS e JavaScript, sem dependências de execução
+ou etapa de build. O GitHub guarda o código, o histórico e a documentação.
 
-**Produção:** https://fflucasff.github.io/Site-Lais-Junqueira/
-**Branch de publicação:** `main` (raiz) — qualquer push para `main` republica o site.
+**Domínio de produção previsto** · [dralaisjunqueira.com.br](https://dralaisjunqueira.com.br/)
+
+**Hospedagem de destino** · Hostinger, com publicação manual pelo hPanel.
 
 ---
 
@@ -41,7 +42,7 @@ CRM, conforme o art. 4º, I da Resolução CFM 2.336/2023, presentes na página 
 ├── script.js           Comportamento + bloco CONFIG no topo
 ├── robots.txt
 ├── sitemap.xml
-├── .nojekyll           Impede o Jekyll de processar o site
+├── .htaccess           Redireciona www para o domínio canônico
 └── assets/
     ├── images/         Derivados responsivos em WebP (+ fallback JPEG)
     └── icons/          favicon.svg, apple-touch-icon.png
@@ -117,8 +118,6 @@ Itens que dependem de confirmação da médica antes de serem adicionados:
    pós-graduações só entram com comprovação e cadastro no CRM; sem RQE, a nomenclatura
    exigida inclui a palavra “NÃO ESPECIALISTA” em caixa-alta, na mesma fonte, tamanho e
    cor do restante.
-8. **Domínio próprio.** O site usa a URL do GitHub Pages em `canonical`, `og:url`,
-   `robots.txt` e `sitemap.xml`. Ao migrar, atualize os quatro.
 
 ### Observação sobre o Instagram
 
@@ -129,15 +128,73 @@ CRM. Vale revisar e corrigir essa postagem — é uma pendência do perfil, não
 
 ---
 
-## Publicação
+## Publicação na Hostinger
 
-O site é estático e não tem build. Para publicar:
+### Requisitos
+
+No hPanel, confirme que a hospedagem ativa oferece **site PHP/HTML personalizado**,
+Gerenciador de Arquivos, raiz pública `public_html`, suporte a `.htaccess` e SSL
+para o domínio com e sem `www`. Para este site basta servir os arquivos estáticos.
+O registro do domínio sozinho pode exibir a página de estacionamento da Hostinger.
+[Criar site PHP/HTML](https://www.hostinger.com/support/1583214-how-to-add-a-website-in-hostinger/) ·
+[Gerenciador de Arquivos](https://www.hostinger.com/support/4548688-basic-actions-in-the-file-manager-in-hostinger/).
+
+### Preparar o ZIP
+
+Na raiz do repositório, use um commit que já passou pelas verificações abaixo.
+O comando inclui os arquivos públicos na raiz do pacote, inclusive `.htaccess`.
 
 ```powershell
-git add -A; git commit -m "mensagem"; git push origin main
+git archive --format=zip --output=../site-lais-junqueira-hostinger.zip HEAD -- .htaccess index.html privacidade.html styles.css script.js robots.txt sitemap.xml assets
+tar -tf ../site-lais-junqueira-hostinger.zip
 ```
 
-O GitHub Pages republica automaticamente em cerca de um minuto.
+### Publicar e verificar
+
+1. No [hPanel](https://hpanel.hostinger.com/), acesse **Sites → Gerenciar** no
+   domínio correto. Se ele ainda não tiver um site vinculado, crie um site
+   PHP/HTML personalizado no plano contratado e associe o domínio.
+2. Registre o commit da versão. Antes de substituir qualquer arquivo, salve uma
+   cópia da raiz pública, inclusive arquivos ocultos, fora de `public_html`.
+   Guarde também os valores atuais dos registros web caso precise ajustá-los.
+3. No **Gerenciador de Arquivos**, suba e extraia o ZIP em uma pasta temporária.
+   Mova os arquivos públicos para `public_html` do domínio de modo que
+   `public_html/index.html` e `public_html/assets/` existam diretamente. Mantenha
+   o ZIP e o backup fora da pasta pública. Se houver um `default.php` de
+   estacionamento nessa pasta, mova-o para o backup. Caso já exista
+   `.htaccess`, preserve as regras necessárias da hospedagem e incorpore a regra
+   do pacote antes de regras gerais de redirecionamento ou roteamento.
+   [Extração de ZIP no hPanel](https://www.hostinger.com/support/1869114-how-to-upload-backups-with-file-manager-in-hostinger/).
+4. Compare os registros DNS web do domínio com o apontamento indicado
+   pelo hPanel para esse site. Ajuste somente se necessário o registro de
+   `@` e o de `www`, que normalmente é um CNAME para o domínio sem `www`.
+   Preserve os nameservers e registros de e-mail e outros serviços, incluindo
+   MX, SPF, DKIM e DMARC.
+   [Apontamento do domínio](https://www.hostinger.com/support/4407303-where-to-find-the-a-record-of-your-hosting-plan-at-hostinger/) ·
+   [Configuração de www](https://www.hostinger.com/support/1583410-domain-does-not-work-with-www-at-hostinger/).
+5. Confira o certificado para os dois nomes em **Segurança → SSL** e confirme que
+   **Forçar HTTPS** está ativo. A regra em `.htaccess` redireciona `www` com
+   status 301 e preserva o caminho e a consulta.
+   [Forçar HTTPS](https://www.hostinger.com/br/support/1583201-como-redirecionar-de-http-para-https-e-vice-versa-hostinger/).
+6. Teste a URL principal e abra `/privacidade.html` diretamente. Confira os
+   arquivos `/robots.txt` e `/sitemap.xml`, a foto de compartilhamento
+   `/assets/images/og-compartilhamento.jpg` e as verificações abaixo. A opção
+   `-L` do curl segue os redirecionamentos e mostra se todos os destinos convergem.
+
+```powershell
+curl.exe -fsSI https://dralaisjunqueira.com.br/
+curl.exe -fsSI https://dralaisjunqueira.com.br/privacidade.html
+curl.exe -fsS https://dralaisjunqueira.com.br/robots.txt
+curl.exe -fsS https://dralaisjunqueira.com.br/sitemap.xml
+curl.exe -fsSI https://dralaisjunqueira.com.br/assets/images/og-compartilhamento.jpg
+curl.exe -fsSIL "http://www.dralaisjunqueira.com.br/privacidade.html?teste=1"
+curl.exe -fsSIL "https://www.dralaisjunqueira.com.br/privacidade.html?teste=1"
+curl.exe -fsSIL "http://dralaisjunqueira.com.br/privacidade.html?teste=1"
+```
+
+O HTML da abertura deve identificar a Dra. Laís Junqueira como médica, com
+`CRM-MG 97910`. Os três últimos comandos devem terminar na página de privacidade
+em HTTPS sem `www`, com `?teste=1`.
 
 ### Checklist antes de publicar
 
@@ -149,6 +206,26 @@ O GitHub Pages republica automaticamente em cerca de um minuto.
 - [ ] Imagens novas convertidas para WebP com `width`/`height` e `alt` descritivo
 - [ ] `canonical`, `og:url`, `robots.txt` e `sitemap.xml` com a URL correta
 - [ ] Testar menu, FAQ e CTA no celular; navegar a página inteira pelo teclado
+
+### Reverter uma publicação
+
+Restaure em `public_html` o backup da versão anterior, inclusive o `.htaccess`,
+ou extraia o ZIP da última versão funcional. Mova para fora da raiz pública os
+arquivos que existam somente na versão revertida. Se o apontamento web mudou
+durante a migração e for a causa da falha, restaure apenas os registros web
+anotados. Limpe o cache da hospedagem ou CDN e confira o domínio, as páginas,
+HTTPS e WhatsApp novamente. Guarde o commit e o ZIP correspondentes a cada
+publicação para reproduzir a versão.
+
+### Desativar a versão antiga no GitHub Pages
+
+A origem de publicação do Pages foi alterada de **Deploy from a branch** para
+**GitHub Actions**. O repositório não tem workflow de publicação, e a última
+versão permanece servida no [endereço antigo](https://fflucasff.github.io/Site-Lais-Junqueira/).
+Depois de confirmar todos os testes no domínio da Hostinger, use **Settings →
+Pages → Unpublish site** e verifique se o endereço antigo parou de servir o
+site. O código e o histórico continuam no GitHub.
+[Documentação do GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site).
 
 ---
 
