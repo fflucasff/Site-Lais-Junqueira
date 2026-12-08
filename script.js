@@ -335,15 +335,15 @@ const ANALYTICS = {
     const style = document.createElement("style");
     style.textContent = `
       .lj-consent{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:10000;
-        max-width:680px;margin-inline:auto;padding:20px;background:#fbf8f5;color:#292421;
-        border:1px solid #b9aaa0;border-radius:12px;box-shadow:0 4px 28px #0002;
-        max-height:80dvh;overflow:auto;font:14px/1.6 sans-serif}
+        max-width:680px;margin-inline:auto;padding:20px;background:#F3EEEB;color:#2C2520;
+        border:1px solid #C6B2AB;border-radius:12px;box-shadow:0 4px 28px #0002;
+        max-height:80dvh;overflow:auto;font:14px/1.6 "Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif}
       .lj-consent[hidden]{display:none}
       .lj-consent p{margin:0 0 12px}.lj-consent a{text-decoration:underline;color:inherit}
       .lj-consent__actions{display:flex;gap:10px;flex-wrap:wrap}
-      .lj-consent button,.lj-preferences{min-height:44px;padding:10px 16px;border:1px solid #75665c;
-        border-radius:6px;background:#fff;color:#292421;cursor:pointer;font:inherit}
-      .lj-consent button:focus-visible,.lj-preferences:focus-visible{outline:3px solid #805739;outline-offset:3px}
+      .lj-consent button,.lj-preferences{min-height:44px;padding:10px 16px;border:1px solid #624C35;
+        border-radius:6px;background:#fff;color:#2C2520;cursor:pointer;font:inherit}
+      .lj-consent button:focus-visible,.lj-preferences:focus-visible{outline:3px solid #624C35;outline-offset:3px}
       .lj-preferences{display:block;margin:20px auto}
       body.lj-consent-open [data-flutua]{visibility:hidden}
       @media(max-width:420px){.lj-consent__actions button{flex:1 1 100%}}

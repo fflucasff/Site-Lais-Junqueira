@@ -9,6 +9,62 @@ ou etapa de build. O GitHub guarda o código, o histórico e a documentação.
 
 ---
 
+## SEO
+
+O que está implementado, tudo com conteúdo visível e verificável:
+
+- `title` de 58 caracteres e `description` de 156, ambos com a cidade e os serviços.
+- JSON-LD em `@graph` com três nós: `Physician` + `MedicalBusiness` (endereço, telefone,
+  `hasMap`, `areaServed`, `availableService`, `knowsAbout`), `WebSite` e `FAQPage`.
+- O `FAQPage` é gerado a partir das perguntas que aparecem na página, palavra por palavra.
+  O Google exige essa correspondência; ao editar o FAQ, atualize o schema junto.
+- Nenhuma especialidade é declarada no schema, pelo mesmo motivo do resto do site.
+- Termo local visível acima da dobra, no texto de apoio do título.
+- `alt` descritivo em todas as imagens de conteúdo.
+
+**Não há texto oculto, nem palavra-chave escondida.** Texto invisível para a pessoa e
+visível para o buscador é classificado pelo Google como spam, na política de *hidden text
+and links*, e sujeita o site a ação manual, com perda de posição ou remoção do índice.
+Para um consultório médico, cujo ativo é a credibilidade, o risco não compensa, e o
+ganho seria nulo: o buscador deixou de dar peso a esse sinal há mais de uma década.
+
+O que de fato move a posição daqui para frente:
+
+1. **Perfil de empresa no Google** verificado para a Clínica Bem Star. É o maior ganho
+   isolado para busca local, e ainda corrige o ponto do mapa.
+2. **Páginas por assunto**, uma para cada tema que ela já domina no Instagram: melasma,
+   toxina botulínica, rotina de skincare. Conteúdo real ranqueia; repetição escondida não.
+3. **Avaliações** de pacientes no perfil do Google, que o site não pode fabricar.
+
+## Identidade visual
+
+A paleta e a tipografia seguem o manual da marca entregue pela Simpple Design.
+
+| Token | Valor | Origem |
+|---|---|---|
+| `--bg` | `#F3EEEB` | fundo do manual |
+| `--surface` | `#FFFFFF` | oficial |
+| `--nude` / `--accent` | `#C6B2AB` | oficial, cor de marca |
+| `--gold` | `#EBD5AB` | oficial, só decorativo (1,3:1) |
+| `--accent-ink` | `#624C35` | oficial, extremo escuro do dourado, 7,0:1 |
+| `--deep` | `#4A3A28` | derivado do `#624C35` para fundos escuros |
+| `--ink` / `--ink-2` | `#2C2520` / `#6B5F57` | derivados para leitura: 13,1:1 e 5,4:1 |
+
+O dourado `#EBD5AB` tem contraste de 1,3:1 e por isso **nunca** recebe texto: aparece
+só em filetes e detalhes. Onde o dourado precisa carregar palavra, usa-se o `#624C35`.
+
+Tipografia: o manual indica **Mansory** para títulos e **Montserrat** para apoio. A
+Montserrat vem do Google Fonts. A Mansory é fonte comercial sem licença web, então os
+títulos usam **Cormorant Garamond**, a serifada de alto contraste mais próxima do
+logotipo. Se a licença web da Mansory for adquirida, basta trocar `--serif`.
+
+### Sobre o logotipo
+
+O logotipo do manual traz a palavra **DERMATOLOGIA** abaixo do nome. O CRM-MG registra
+a profissional como “Médico sem especialidade registrada”, então essa versão **não pode
+ser publicada**. O site usa o monograma `LJ` acompanhado de “Médica · CRM-MG 97910”.
+Para usar o logotipo completo, é preciso uma versão sem o termo, ou o RQE.
+
 ## Identificação profissional
 
 A identificação exibida no site foi conferida na busca pública do CRM-MG:

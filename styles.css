@@ -9,28 +9,36 @@
 
 /* ---------- 1. TOKENS ---------- */
 :root{
-  --bg:#FBF8F5;
-  --sand:#F1E9E1;
-  --surface:#FFFFFF;
-  --ink:#2A2320;
-  --ink-2:#6E635D;          /* 5.8:1 sobre --bg */
-  --accent:#B08968;         /* só gráfico: linhas, bordas */
-  --accent-ink:#8C6239;     /* 5.3:1, contraste para texto */
-  --deep:#4A3730;
-  --on-deep:#F3EDE8;
-  --on-deep-2:rgba(243,237,232,.74);
-  --line:rgba(74,55,48,.13);
+  /* Paleta do manual da marca (Simpple Design).
+     Oficiais: #C6B2AB nude, #FFFFFF, dourado #EBD5AB a #624C35, fundo #F3EEEB.
+     Os tons derivados abaixo existem só para garantir contraste de leitura. */
+  --bg:#F3EEEB;             /* fundo oficial do manual */
+  --sand:#E8DED8;           /* derivado do nude, para seções alternadas */
+  --surface:#FFFFFF;        /* oficial */
+  --nude:#C6B2AB;           /* oficial, cor de marca */
+  --gold:#EBD5AB;           /* oficial, só decorativo: 1.3:1 */
+  --ink:#2C2520;            /* 13.1:1 sobre --bg */
+  --ink-2:#6B5F57;          /* 5.4:1 sobre --bg */
+  --accent:#C6B2AB;         /* só gráfico: linhas, bordas */
+  --accent-ink:#624C35;     /* 7.0:1, dourado escuro oficial, para texto */
+  --deep:#4A3A28;           /* derivado do #624C35 para fundos escuros */
+  --on-deep:#F3EEEB;        /* 9.5:1 sobre --deep */
+  --on-deep-2:rgba(243,238,235,.78);   /* 5.2:1 sobre --deep */
+  --line:rgba(98,76,53,.16);
 
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;
+  /* Manual pede Mansory (display) e Montserrat (apoio). Mansory é fonte
+     comercial sem licença web, então os títulos usam Cormorant Garamond,
+     a serifada de alto contraste mais próxima do logotipo. */
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif;
 
   --t-xs:.78rem;
   --t-sm:.925rem;
   --t-md:1.0625rem;
   --t-lg:clamp(1.09rem,1.02rem + .35vw,1.25rem);
-  --t-h3:clamp(1.18rem,1.1rem + .4vw,1.38rem);
-  --t-h2:clamp(1.95rem,1.45rem + 2.1vw,3.05rem);
-  --t-h1:clamp(2.2rem,1.65rem + 2.5vw,3.5rem);
+  --t-h3:clamp(1.3rem,1.18rem + .5vw,1.55rem);
+  --t-h2:clamp(2.1rem,1.55rem + 2.3vw,3.35rem);
+  --t-h1:clamp(2.4rem,1.75rem + 2.9vw,3.9rem);
 
   --gap:clamp(1rem,.8rem + .9vw,1.6rem);
   --sec:clamp(4.25rem,3rem + 5.6vw,8rem);
@@ -122,14 +130,14 @@ strong{font-weight:600}
 .ident{display:inline-flex;align-items:center;gap:.7rem}
 .ident__mark{display:block;flex:none;width:52px;height:auto}
 .ident__txt{display:flex;flex-direction:column;line-height:1.3}
-.ident__txt strong{font-family:var(--serif);font-size:1.06rem;font-weight:500}
-.ident__txt span{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.ident__txt strong{font-family:var(--serif);font-size:1.18rem;font-weight:600;white-space:nowrap}
+.ident__txt span{font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
 
-.menu{display:flex;align-items:center;gap:clamp(1.1rem,2vw,2rem)}
-.menu ul{display:flex;align-items:center;gap:clamp(.9rem,1.7vw,1.75rem)}
+.menu{display:flex;align-items:center;gap:clamp(.9rem,1.5vw,1.6rem)}
+.menu ul{display:flex;align-items:center;gap:clamp(.75rem,1.25vw,1.35rem)}
 .menu a[data-link]{
   position:relative;display:inline-flex;align-items:center;
-  min-height:44px;font-size:var(--t-sm);font-weight:500;
+  min-height:44px;font-size:.845rem;font-weight:500;white-space:nowrap;
 }
 .menu a[data-link]::after{
   content:"";position:absolute;left:0;bottom:.6rem;width:100%;height:1px;
@@ -318,6 +326,7 @@ strong{font-weight:600}
 .rodape__nome{font-family:var(--serif);font-size:1.3rem;color:var(--on-deep)}
 .rodape__crm{font-size:var(--t-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:.35rem}
 .rodape__cidade{margin-top:.5rem}
+.rodape__cidade a{display:inline-flex;align-items:center;min-height:44px}
 .rodape__cidade a{text-decoration:underline;text-underline-offset:.2em}
 .rodape__h{font-size:var(--t-xs);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--on-deep);margin-bottom:.9rem}
 .rodape__nav ul,.rodape__cta ul{display:grid}
@@ -331,6 +340,7 @@ strong{font-weight:600}
   padding-top:1.5rem;display:grid;gap:.5rem;font-size:var(--t-xs);
 }
 .rodape__legal p{max-width:70ch}
+.rodape__credito{opacity:.72;letter-spacing:.02em}
 
 /* ---------- 16. CTA FIXO (mobile) ---------- */
 .flutua{
@@ -360,7 +370,7 @@ html.js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .7s va
 html.js [data-rv].vis{opacity:1;transform:none}
 
 /* ---------- 18. RESPONSIVO ---------- */
-@media (max-width:899px){
+@media (max-width:1099px){
   .burger{display:flex}
   body.lock .top.fixa{-webkit-backdrop-filter:none;backdrop-filter:none}
   .menu{
@@ -384,7 +394,7 @@ html.js [data-rv].vis{opacity:1;transform:none}
   .posts{grid-template-columns:repeat(2,1fr)}
 }
 
-@media (min-width:900px){
+@media (min-width:1100px){
   .flutua{display:none !important}
   .hero__grid{grid-template-columns:1.08fr .92fr}
   .hero__fig{justify-self:end;width:min(100%,440px)}
@@ -398,7 +408,7 @@ html.js [data-rv].vis{opacity:1;transform:none}
   .rodape__grid{grid-template-columns:1.4fr .8fr .8fr}
 }
 
-@media (max-width:899px){
+@media (max-width:1099px){
   .flutua{display:flex}
 }
 
