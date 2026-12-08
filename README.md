@@ -310,6 +310,30 @@ O HTML da abertura deve identificar a Dra. Laís Junqueira como médica, com
 `CRM-MG 97910`. Os três últimos comandos devem terminar na página de privacidade
 em HTTPS sem `www`, com `?teste=1`.
 
+### Cache: por que a página já apareceu sem formatação
+
+Em 8 de dezembro o site ficou no ar com o HTML novo e o CSS antigo do cache. O arquivo
+correto estava no servidor, mas o navegador e o CDN da Hostinger continuaram entregando
+a versão anterior, e sem as regras novas o `<address>` voltou ao itálico padrão e o
+cartão perdeu o desenho.
+
+Duas defesas foram adicionadas:
+
+1. **Versão na URL do asset.** O HTML chama `styles.css?v=AAAAMMDD` e `script.js?v=...`.
+   **A cada publicação, troque esse valor nos dois arquivos HTML.** É o que obriga o
+   navegador a buscar o arquivo novo.
+2. **`Cache-Control` no `.htaccess`.** HTML, CSS e JS vão com `no-cache, must-revalidate`,
+   então o navegador sempre confere se mudou. Imagens seguem com cache de 30 dias, já que
+   trocam de nome quando trocam de conteúdo.
+
+Para conferir se a versão certa está no ar, sem ser enganado pelo cache:
+
+```powershell
+curl.exe -s "https://dralaisjunqueira.com.br/styles.css?x=1" | Select-String -Pattern "local__mapa" -SimpleMatch
+```
+
+Se não retornar nada, o CSS que subiu está desatualizado.
+
 ### Checklist antes de publicar
 
 - [ ] Identificação “Médica · CRM-MG 97910” visível na página principal
@@ -322,6 +346,8 @@ em HTTPS sem `www`, com `?teste=1`.
 - [ ] Testar menu, FAQ e CTA no celular; navegar a página inteira pelo teclado
 - [ ] Nenhum travessão longo ou médio como pontuação; usar vírgula, dois-pontos ou frases separadas
 - [ ] Cartão de localização com nome, endereço, link do mapa e CTA separados
+- [ ] Trocar o `?v=` de `styles.css` e `script.js` nos dois HTML
+- [ ] Subir **todos** os arquivos, não só o index.html
 
 ### Reverter uma publicação
 
