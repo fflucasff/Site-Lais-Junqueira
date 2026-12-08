@@ -45,7 +45,7 @@ CRM, conforme o art. 4º, I da Resolução CFM 2.336/2023, presentes na página 
 ├── .htaccess           Redireciona www para o domínio canônico
 └── assets/
     ├── images/         Derivados responsivos em WebP (+ fallback JPEG)
-    └── icons/          favicon.svg, apple-touch-icon.png
+    └── icons/          Monograma oficial e ícones de navegador
 ```
 
 ## Onde editar
@@ -68,7 +68,8 @@ Projeto: `zpnz77jxky`. Integração no fim de `script.js`; GA4 e GTM continuam v
 - Sem carregamento no Pages, localhost, privacidade ou URLs com query string.
   Consequência: acessos com UTMs não entram na análise nesta versão.
 - Consent V2: análise concedida, publicidade negada. Não há Identify,
-  tags clínicas nem eventos personalizados enviados ao Clarity.
+  tags clínicas nem eventos personalizados enviados ao Clarity. O conteúdo
+  da página inicial está marcado para mascaramento.
 - Preferência local válida por 180 dias; botão no rodapé permite rever a escolha.
   Recusar após aceitar interrompe a coleta, apaga cookies próprios e recarrega a página.
 - Não estender o script a área de pacientes, formulários clínicos ou teleconsulta.
@@ -105,10 +106,18 @@ cor ou proporção.
 | `og-compartilhamento.jpg` | `_MG_9457` | Cartão de compartilhamento (1200×630) |
 
 Cada imagem tem três larguras em WebP, servidas por `srcset`/`sizes`, mais um JPEG de
-fallback. Total de assets: **~940 KB**.
+fallback, com exceção do cartão de compartilhamento.
 
 Para trocar uma foto, gere os derivados nas mesmas larguras e mantenha os nomes — o HTML
 não precisa de alteração.
+
+O cabeçalho e os ícones de navegador usam o monograma do arquivo de marca
+`icone fundo.png`. O nome profissional e o CRM continuam em texto.
+
+Os cards usam prévias locais das publicações de `@dra.laisjunqueira`. Os arquivos
+`instagram-habitos.jpg`, `instagram-melasma.jpg` e `instagram-etapas.jpg` correspondem
+aos links na seção Conteúdo. A terceira prévia é um recorte da imagem da publicação.
+O Instagram é acessado quando a pessoa abre o link.
 
 ### Imagens que foram removidas e não devem voltar
 
@@ -125,19 +134,20 @@ não precisa de alteração.
 
 ## Pendências
 
+O endereço do atendimento presencial informado para o site é **Rua José de Mattos
+Junqueira, 108, Centro, Conceição do Rio Verde — MG**. O endereço aparece na seção
+“Como agendar”, no link para o mapa e no JSON-LD.
+
 Itens que dependem de confirmação da médica antes de serem adicionados:
 
-1. **Cidade do atendimento presencial.** O site informa *Conceição do Rio Verde — MG*,
-   herdado da versão anterior e compatível com o DDD 35 do WhatsApp. Confirmar.
-2. **Endereço completo e mapa.** Não publicados por falta de confirmação.
-3. **Nome da clínica.** O perfil mostra um espaço de atendimento identificado como
+1. **Nome da clínica.** O perfil mostra um espaço de atendimento identificado como
    “Clínica Bem Star”. O site **não** o nomeia: o art. 5º da Resolução CFM 2.336/2023
    exige, para divulgar estabelecimento, o número de cadastro dele no CRM e o nome e CRM
    do diretor técnico-médico. Com esses dados em mãos, a menção pode ser incluída.
-4. **Horários de atendimento.** Não publicados.
-5. **Valores.** O FAQ informa que são passados no contato — nenhum valor é citado.
-6. **Convênios.** Nenhuma afirmação foi feita, em nenhum sentido.
-7. **Formação complementar.** Só consta a graduação, que é dado oficial do CRM. Cursos e
+2. **Horários de atendimento.** Não publicados.
+3. **Valores.** O FAQ informa que são passados no contato — nenhum valor é citado.
+4. **Convênios.** Nenhuma afirmação foi feita, em nenhum sentido.
+5. **Formação complementar.** Só consta a graduação, que é dado oficial do CRM. Cursos e
    pós-graduações só entram com comprovação e cadastro no CRM; sem RQE, a nomenclatura
    exigida inclui a palavra “NÃO ESPECIALISTA” em caixa-alta, na mesma fonte, tamanho e
    cor do restante.

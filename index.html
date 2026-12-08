@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://dralaisjunqueira.com.br/assets/images/og-compartilhamento.jpg">
 
 <meta name="theme-color" content="#FBF8F5">
-<link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<link rel="icon" href="./assets/icons/monograma-favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="./assets/icons/monograma-touch.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,7 @@
   "sameAs": ["https://www.instagram.com/dra.laisjunqueira/"],
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Rua José de Mattos Junqueira, 108",
     "addressLocality": "Conceição do Rio Verde",
     "addressRegion": "MG",
     "addressCountry": "BR"
@@ -64,13 +65,13 @@
 </script>
 </head>
 
-<body>
+<body data-clarity-mask="true">
 <a class="skip" href="#principal">Pular para o conteúdo</a>
 
 <header class="top" data-top>
   <div class="wrap top__in">
     <a class="ident" href="#inicio">
-      <span class="ident__mark" aria-hidden="true">LJ</span>
+      <img class="ident__mark" src="./assets/icons/monograma-lj.png" alt="" width="160" height="124">
       <span class="ident__txt">
         <strong>Dra. Laís Junqueira</strong>
         <!-- Identificação exigida pelo art. 4º, I da Res. CFM 2.336/2023: nome + CRM + a palavra MÉDICA -->
@@ -316,6 +317,14 @@
         <div class="agenda__acts">
           <a class="btn btn--solid" data-wa data-ev="agenda" href="#">Agendar pelo WhatsApp</a>
         </div>
+
+        <address class="agenda__local" id="localizacao">
+          <strong>Atendimento presencial</strong><br>
+          Rua José de Mattos Junqueira, 108, Centro<br>
+          Conceição do Rio Verde — MG<br>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jos%C3%A9+de+Mattos+Junqueira%2C+108%2C+Centro%2C+Concei%C3%A7%C3%A3o+do+Rio+Verde+MG"
+             target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+        </address>
       </div>
 
       <figure class="agenda__fig">
@@ -340,31 +349,33 @@
         <p class="kicker">Conteúdo</p>
         <h2>Para ler antes da consulta.</h2>
         <p class="sec__lead">
-          Três assuntos que explico com frequência. Os textos completos estão no Instagram.
+          Toque em uma publicação para ver o conteúdo completo no Instagram.
         </p>
       </header>
 
       <div class="posts">
-        <!-- Links para publicações reais e verificadas no perfil @dra.laisjunqueira -->
         <a class="post" href="https://www.instagram.com/dra.laisjunqueira/p/DccFeS7D2I2/" target="_blank" rel="noopener" data-ev="post-habitos">
-          <span class="post__tag">Prevenção</span>
-          <h3>5 hábitos que envelhecem a pele sem você perceber</h3>
-          <p>Luz azul à noite, protetor só em dia de sol, dormir de bruços, esfregar os olhos e excesso de açúcar.</p>
-          <span class="post__go">Ler no Instagram</span>
+          <img class="post__cover" src="./assets/images/instagram-habitos.jpg" alt="" width="720" height="960" loading="lazy" decoding="async">
+          <div class="post__body">
+            <h3>5 hábitos que envelhecem a pele sem você perceber</h3>
+            <span class="post__go">Ver no Instagram</span>
+          </div>
         </a>
 
         <a class="post" href="https://www.instagram.com/dra.laisjunqueira/p/Db9Od1oD_N-/" target="_blank" rel="noopener" data-ev="post-melasma">
-          <span class="post__tag">Manchas</span>
-          <h3>Por que o melasma insiste em voltar</h3>
-          <p>Tratar só por fora costuma não bastar: há marcadores internos que precisam ser investigados junto.</p>
-          <span class="post__go">Ler no Instagram</span>
+          <img class="post__cover" src="./assets/images/instagram-melasma.jpg" alt="" width="720" height="960" loading="lazy" decoding="async">
+          <div class="post__body">
+            <h3>5 exames para investigar a causa do melasma</h3>
+            <span class="post__go">Ver no Instagram</span>
+          </div>
         </a>
 
         <a class="post" href="https://www.instagram.com/dra.laisjunqueira/p/DchLCMND8Qo/" target="_blank" rel="noopener" data-ev="post-etapas">
-          <span class="post__tag">Planejamento</span>
-          <h3>Você não precisa fazer tudo de uma vez</h3>
-          <p>A pele precisa de tempo para responder. Combinar tudo ao mesmo tempo costuma atrapalhar mais do que ajudar.</p>
-          <span class="post__go">Ler no Instagram</span>
+          <img class="post__cover" src="./assets/images/instagram-etapas.jpg" alt="" width="600" height="800" loading="lazy" decoding="async">
+          <div class="post__body">
+            <h3>Você não precisa fazer tudo de uma vez</h3>
+            <span class="post__go">Ver no Instagram</span>
+          </div>
         </a>
       </div>
     </div>
@@ -455,11 +466,11 @@
 <footer class="rodape">
   <div class="wrap rodape__grid">
     <div class="rodape__id">
-      <span class="ident__mark" aria-hidden="true">LJ</span>
+      <img class="ident__mark" src="./assets/icons/monograma-lj.png" alt="" width="160" height="124" loading="lazy">
       <!-- Identificação profissional — art. 4º, I e art. 6º da Res. CFM 2.336/2023 -->
       <p class="rodape__nome">Dra. Laís Junqueira</p>
       <p class="rodape__crm">Médica · CRM-MG 97910</p>
-      <p class="rodape__cidade">Conceição do Rio Verde — MG</p>
+      <p class="rodape__cidade"><a href="#localizacao">Conceição do Rio Verde — MG</a></p>
     </div>
 
     <nav class="rodape__nav" aria-label="Rodapé">

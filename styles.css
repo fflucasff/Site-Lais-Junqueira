@@ -120,12 +120,7 @@ strong{font-weight:600}
 .top__in{display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
 
 .ident{display:inline-flex;align-items:center;gap:.7rem}
-.ident__mark{
-  display:grid;place-items:center;flex:none;
-  width:40px;height:40px;border-radius:50%;
-  border:1px solid var(--accent);
-  font-family:var(--serif);font-size:.95rem;letter-spacing:.04em;color:var(--accent-ink);
-}
+.ident__mark{display:block;flex:none;width:52px;height:auto}
 .ident__txt{display:flex;flex-direction:column;line-height:1.3}
 .ident__txt strong{font-family:var(--serif);font-size:1.06rem;font-weight:500}
 .ident__txt span{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
@@ -238,21 +233,22 @@ strong{font-weight:600}
 .passos h3{font-size:var(--t-md);font-family:var(--sans);font-weight:600;letter-spacing:0;margin-bottom:.2rem}
 .passos p{font-size:var(--t-sm);color:var(--ink-2);max-width:44ch}
 .agenda__acts{margin-top:2rem}
+.agenda__local{margin-top:1.5rem;padding-left:1rem;scroll-margin-top:5.5rem;border-left:2px solid var(--line);font-size:var(--t-sm);font-style:normal;color:var(--ink-2)}
+.agenda__local strong{color:var(--ink)}
+.agenda__local a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:.2em}
 .agenda__fig img{width:100%;border-radius:var(--r)}
 
 /* ---------- 12. CONTEÚDO ---------- */
 .posts{display:grid;gap:1.1rem}
 .post{
-  display:flex;flex-direction:column;gap:.5rem;
-  padding:clamp(1.4rem,1.15rem + .9vw,2rem);
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
   transition:border-color .25s var(--ease),transform .25s var(--ease);
 }
 .post:hover{border-color:rgba(176,137,104,.6);transform:translateY(-2px)}
-.post__tag{font-size:var(--t-xs);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
-.post h3{margin-bottom:.15rem}
-.post p{font-size:var(--t-sm);color:var(--ink-2);flex:1}
-.post__go{font-size:var(--t-sm);font-weight:600;color:var(--ink);margin-top:.5rem}
+.post__cover{display:block;width:100%;height:auto;background:var(--sand)}
+.post__body{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:.85rem;padding:clamp(1rem,.85rem + .6vw,1.5rem)}
+.post__go{font-size:var(--t-sm);font-weight:600;color:var(--ink)}
 .post__go::after{content:" →";color:var(--accent-ink)}
 
 /* ---------- 13. DÚVIDAS ---------- */
@@ -287,10 +283,11 @@ strong{font-weight:600}
 /* ---------- 15. RODAPÉ ---------- */
 .rodape{background:#3A2A24;color:var(--on-deep-2);padding-block:clamp(3rem,2.4rem + 2.4vw,4.5rem) 2.5rem;font-size:var(--t-sm)}
 .rodape__grid{display:grid;gap:2.25rem}
-.rodape .ident__mark{border-color:rgba(243,237,232,.4);color:var(--on-deep);margin-bottom:1rem}
+.rodape .ident__mark{width:64px;margin-bottom:1rem}
 .rodape__nome{font-family:var(--serif);font-size:1.3rem;color:var(--on-deep)}
 .rodape__crm{font-size:var(--t-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:.35rem}
 .rodape__cidade{margin-top:.5rem}
+.rodape__cidade a{text-decoration:underline;text-underline-offset:.2em}
 .rodape__h{font-size:var(--t-xs);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--on-deep);margin-bottom:.9rem}
 .rodape__nav ul,.rodape__cta ul{display:grid}
 .rodape__nav a,.rodape__cta a{
@@ -334,9 +331,11 @@ html.js [data-rv].vis{opacity:1;transform:none}
 /* ---------- 18. RESPONSIVO ---------- */
 @media (max-width:899px){
   .burger{display:flex}
+  body.lock .top.fixa{-webkit-backdrop-filter:none;backdrop-filter:none}
   .menu{
     position:fixed;inset:0;z-index:65;
-    flex-direction:column;align-items:flex-start;justify-content:center;
+    flex-direction:column;align-items:flex-start;justify-content:center;justify-content:safe center;
+    overflow-y:auto;
     gap:2rem;padding:5.5rem clamp(1.5rem,7vw,3rem) 3rem;
     background:rgba(251,248,245,.97);
     -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
