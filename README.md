@@ -59,11 +59,34 @@ saúde**:
 
 > “Olá! Vim pelo site e gostaria de informações sobre agendamento de consulta.”
 
-**`ANALYTICS`** (logo abaixo) está vazio: nenhum script de terceiro é carregado enquanto
-não houver um ID. Os eventos previstos (clique no WhatsApp, clique no Instagram, clique
-em conteúdo) não enviam dados de saúde nem identificadores pessoais. Se algum ID for
-ativado, revise antes a política de privacidade e avalie a necessidade de banner de
-consentimento.
+## Microsoft Clarity
+
+Projeto: `zpnz77jxky`. Integração no fim de `script.js`; GA4 e GTM continuam vazios.
+
+- Carregamento somente após aceite explícito, em HTTPS, na home de
+  `dralaisjunqueira.com.br` ou `www.dralaisjunqueira.com.br`.
+- Sem carregamento no Pages, localhost, privacidade ou URLs com query string.
+  Consequência: acessos com UTMs não entram na análise nesta versão.
+- Consent V2: análise concedida, publicidade negada. Não há Identify,
+  tags clínicas nem eventos personalizados enviados ao Clarity.
+- Preferência local válida por 180 dias; botão no rodapé permite rever a escolha.
+  Recusar após aceitar interrompe a coleta, apaga cookies próprios e recarrega a página.
+- Não estender o script a área de pacientes, formulários clínicos ou teleconsulta.
+  Mascaramento não torna dados sensíveis apropriados para envio.
+- Antes de liberar, no painel Clarity habilite Consent Mode e confira o mascaramento
+  (preferir Strict), domínio do projeto e ausência de integrações publicitárias.
+  Essas configurações do painel não foram alteradas pelo código.
+- Teste no domínio real: sem aceite/recusa não deve haver requisição a Clarity;
+  após aceite deve carregar `https://www.clarity.ms/tag/zpnz77jxky` uma única vez.
+  Teste retirada, recarga, preferência em outra aba e navegação por teclado.
+- A confirmação de recebimento das sessões exige acesso ao painel Clarity.
+- Atualize o ZIP antes do upload: o pacote anterior não contém esta integração.
+  Não acrescente também o snippet no hPanel/GTM, pois isso duplicaria a carga e
+  contornaria o consentimento.
+
+Referências:
+[Consent V2](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2) ·
+[Mascaramento](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking).
 
 ## Imagens
 
