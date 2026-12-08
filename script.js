@@ -1,125 +1,287 @@
-// ==============================
-// Site Dra. Laís — script.js
-// ==============================
+/* ============================================================
+   Dra. Laís Junqueira — script.js
 
-/** Helpers **/
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+   ┌──────────────────────────────────────────────────────────┐
+   │ CONFIGURAÇÃO — todos os dados editáveis ficam aqui.      │
+   └──────────────────────────────────────────────────────────┘
+============================================================ */
 
-document.addEventListener("DOMContentLoaded", () => {
-  // ------------------------------
-  // Menu mobile
-  // ------------------------------
-  const btn = $("[data-nav-toggle]");
-  const nav = $("[data-nav]");
+const CONFIG = {
+  // Identificação profissional. Verificada no portal do CRM-MG:
+  // Laís Silveira Junqueira — CRM 97910/MG — situação regular —
+  // "Médico sem especialidade registrada" (sem RQE).
+  // Por isso o site usa "Médica", nunca "dermatologista" ou equivalente.
+  nome: "Dra. Laís Junqueira",
+  titulo: "Médica",
+  crm: "CRM-MG 97910",
 
-  btn?.addEventListener("click", () => {
-    nav?.classList.toggle("is-open");
-    btn.setAttribute(
-      "aria-label",
-      nav?.classList.contains("is-open") ? "Fechar menu" : "Abrir menu"
+  cidade: "Conceição do Rio Verde — MG",
+
+  // WhatsApp confirmado em linktr.ee/laisjunqueira (DDI + DDD + número)
+  whatsapp: "5535997090192",
+
+  // Mensagem neutra: não pede sintomas nem dados de saúde.
+  mensagem: "Olá! Vim pelo site e gostaria de informações sobre agendamento de consulta.",
+
+  instagram: "https://www.instagram.com/dra.laisjunqueira/",
+};
+
+/* Analytics — desativado. Preencha um ID para ativar.
+   Nenhum script de terceiro é carregado enquanto estiverem vazios.
+   Os eventos enviados não contêm dados de saúde nem identificadores pessoais. */
+const ANALYTICS = {
+  GA4_ID: "",
+  GTM_ID: "",
+};
+
+/* ============================================================
+   Comportamento
+============================================================ */
+(() => {
+  "use strict";
+
+  const doc = document;
+  const root = doc.documentElement;
+  root.classList.add("js");
+
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = doc) => r.querySelector(s);
+  const $$ = (s, r = doc) => [...r.querySelectorAll(s)];
+
+  // rAF com rede de segurança: alguns webviews suspendem a produção de frames.
+  const proxFrame = (fn) => {
+    let feito = false;
+    const run = () => { if (!feito) { feito = true; fn(); } };
+    requestAnimationFrame(run);
+    setTimeout(run, 90);
+  };
+
+  /* ---------- Analytics (estrutura; inativa sem ID) ---------- */
+  const track = (evento, dados = {}) => {
+    if (window.dataLayer) window.dataLayer.push({ event: evento, ...dados });
+  };
+
+  (function initAnalytics() {
+    if (ANALYTICS.GTM_ID) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      const s = doc.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtm.js?id=${ANALYTICS.GTM_ID}`;
+      doc.head.appendChild(s);
+    } else if (ANALYTICS.GA4_ID) {
+      const s = doc.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.GA4_ID}`;
+      doc.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", ANALYTICS.GA4_ID);
+    }
+  })();
+
+  /* ---------- Links de WhatsApp e ano ---------- */
+  function aplicarConfig() {
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensagem)}`;
+    $$("[data-wa]").forEach((a) => {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.addEventListener("click", () =>
+        track("whatsapp_click", { origem: a.dataset.ev || "indefinido" })
+      );
+    });
+
+    $$('[data-ev="instagram"]').forEach((a) =>
+      a.addEventListener("click", () => track("instagram_click"))
     );
-  });
 
-  // Fecha menu ao clicar em link
-  $$("a", nav || document.createElement("div")).forEach((a) => {
-    a.addEventListener("click", () => nav?.classList.remove("is-open"));
-  });
+    $$("[data-ev^='post-']").forEach((a) =>
+      a.addEventListener("click", () => track("conteudo_click", { post: a.dataset.ev }))
+    );
 
-  // ------------------------------
-  // Ano no rodapé
-  // ------------------------------
-  const yearEl = $("[data-year]");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  // ------------------------------
-  // Lightbox (galeria)
-  // ------------------------------
-  const lightbox = $("[data-lightbox]");
-  const lightboxImg = $("[data-lightbox-img]") || $("img", lightbox || undefined);
-  const closeBtn = $("[data-lightbox-close]");
-
-  function openLightbox(src) {
-    if (!lightbox || !lightboxImg || !src) return;
-    lightboxImg.src = src;
-    lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
+    const ano = $("[data-ano]");
+    if (ano) ano.textContent = String(new Date().getFullYear());
   }
 
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = "";
+  /* ---------- Header ---------- */
+  function initHeader() {
+    const top = $("[data-top]");
+    if (!top) return;
+    const atualiza = () => top.classList.toggle("fixa", scrollY > 20);
+    atualiza();
+    addEventListener("scroll", atualiza, { passive: true });
   }
 
-  $$("[data-gallery] [data-img]").forEach((item) => {
-    item.addEventListener("click", () => openLightbox(item.getAttribute("data-img")));
-  });
+  /* ---------- Menu mobile ---------- */
+  function initMenu() {
+    const btn = $("[data-burger]");
+    const menu = $("[data-menu]");
+    if (!btn || !menu) return;
 
-  closeBtn?.addEventListener("click", closeLightbox);
-  lightbox?.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
+    const aberto = () => btn.getAttribute("aria-expanded") === "true";
+    const abrir = () => {
+      btn.setAttribute("aria-expanded", "true");
+      btn.setAttribute("aria-label", "Fechar menu");
+      menu.classList.add("aberto");
+      doc.body.classList.add("lock");
+    };
+    const fechar = (foco = false) => {
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Abrir menu");
+      menu.classList.remove("aberto");
+      doc.body.classList.remove("lock");
+      if (foco) btn.focus();
+    };
 
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
-
-  // ------------------------------
-  // Modal Agendar (Online / Presencial)
-  // ------------------------------
-  const agendar = $("[data-agendar]");
-  const agendarClose = $("[data-agendar-close]");
-
-  function showStep(step) {
-    if (!agendar) return;
-    $$(".modal__step", agendar).forEach((el) => {
-      el.hidden = el.getAttribute("data-step") !== step;
+    btn.addEventListener("click", () => (aberto() ? fechar() : abrir()));
+    $$("a", menu).forEach((a) => a.addEventListener("click", () => aberto() && fechar()));
+    doc.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && aberto()) fechar(true);
+    });
+    // Mantém o foco dentro do menu enquanto ele está aberto
+    doc.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !aberto()) return;
+      const f = [btn, ...$$("a", menu)];
+      const i = f.indexOf(doc.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     });
   }
 
-  function openAgendar(mode) {
-    if (!agendar) return;
-    agendar.hidden = false;
-    document.body.style.overflow = "hidden";
-
-    if (mode === "presencial") showStep("presencial");
-    else if (mode === "online") showStep("online");
-    else showStep("root");
-  }
-
-  function closeAgendar() {
-    if (!agendar) return;
-    agendar.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  // Abre modal ao clicar em qualquer elemento com data-open-agendar
-  $$("[data-open-agendar]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      // Evita pular para #contato quando for <a href="#contato">
-      e.preventDefault();
-      const mode = el.getAttribute("data-mode");
-      openAgendar(mode);
+  /* ---------- Seção ativa no menu ---------- */
+  function initSpy() {
+    const links = $$("[data-link]");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const mapa = new Map();
+    links.forEach((l) => {
+      const alvo = $(l.getAttribute("href"));
+      if (alvo) mapa.set(alvo, l);
     });
-  });
+    const obs = new IntersectionObserver((ents) => {
+      ents.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => l.classList.remove("on"));
+        mapa.get(e.target)?.classList.add("on");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    mapa.forEach((_, sec) => obs.observe(sec));
+  }
 
-  // Navegação interna do modal
-  $$("[data-step-to]").forEach((el) => {
-    el.addEventListener("click", () => showStep(el.getAttribute("data-step-to")));
-  });
+  /* ---------- Revelações discretas ---------- */
+  function initReveal() {
+    const alvos = $$(
+      ".sec__head, .hero__copy, .hero__fig, .tese__txt, .sobre__fig, .sobre__copy, " +
+      ".card, .ppl__copy, .ppl__fig, .agenda__copy, .agenda__fig, .post, " +
+      ".acc__item, .fim__copy, .fim__fig"
+    );
+    if (!alvos.length) return;
 
-  $$("[data-step-back]").forEach((el) => {
-    el.addEventListener("click", () => showStep("root"));
-  });
+    if (reduz || !("IntersectionObserver" in window)) return; // nada a esconder
 
-  agendarClose?.addEventListener("click", closeAgendar);
+    alvos.forEach((el) => el.setAttribute("data-rv", ""));
 
-  agendar?.addEventListener("click", (e) => {
-    if (e.target === agendar) closeAgendar();
-  });
+    const obs = new IntersectionObserver((ents) => {
+      ents.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("vis");
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
 
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAgendar();
-  });
-});
+    alvos.forEach((el) => obs.observe(el));
+
+    // Rede de segurança: se o observer não disparar, mostra tudo.
+    setTimeout(() => {
+      if (!doc.querySelector("[data-rv].vis")) alvos.forEach((el) => el.classList.add("vis"));
+    }, 1600);
+  }
+
+  /* ---------- Acordeão (um aberto por vez) ---------- */
+  function initAcc() {
+    const btns = $$(".acc__item button");
+    if (!btns.length) return;
+
+    const fechar = (b) => {
+      const p = doc.getElementById(b.getAttribute("aria-controls"));
+      b.setAttribute("aria-expanded", "false");
+      if (!p) return;
+      if (reduz) { p.hidden = true; return; }
+      p.style.height = `${p.scrollHeight}px`;
+      proxFrame(() => { p.style.height = "0px"; });
+      p.addEventListener("transitionend", function fim() {
+        p.removeEventListener("transitionend", fim);
+        // Só esconde se o item ainda estiver fechado: um reabrir rápido
+        // chega antes desta transição terminar.
+        if (b.getAttribute("aria-expanded") === "false") {
+          p.hidden = true;
+          p.style.height = "";
+        }
+      });
+    };
+
+    const abrir = (b) => {
+      const p = doc.getElementById(b.getAttribute("aria-controls"));
+      b.setAttribute("aria-expanded", "true");
+      if (!p) return;
+      p.hidden = false;
+      if (reduz) return;
+      p.style.height = "0px";
+      proxFrame(() => { p.style.height = `${p.scrollHeight}px`; });
+      p.addEventListener("transitionend", function fim() {
+        p.removeEventListener("transitionend", fim);
+        if (b.getAttribute("aria-expanded") === "true") p.style.height = "";
+      });
+    };
+
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        const estava = b.getAttribute("aria-expanded") === "true";
+        btns.forEach((o) => o !== b && o.getAttribute("aria-expanded") === "true" && fechar(o));
+        estava ? fechar(b) : abrir(b);
+      })
+    );
+  }
+
+  /* ---------- CTA fixo: aparece depois do hero, some no fechamento ---------- */
+  function initFlutua() {
+    const cta = $("[data-flutua]");
+    const fim = $("#contato");
+    const rodape = $(".rodape");
+    if (!cta) return;
+
+    let cobrindo = false;
+    if ("IntersectionObserver" in window) {
+      const vistos = new Map();
+      const obs = new IntersectionObserver((ents) => {
+        ents.forEach((e) => vistos.set(e.target, e.isIntersecting));
+        cobrindo = [...vistos.values()].some(Boolean);
+        avaliar();
+      }, { threshold: 0.02 });
+      [fim, rodape].filter(Boolean).forEach((el) => obs.observe(el));
+    }
+
+    function avaliar() {
+      cta.classList.toggle("ver", scrollY > 420 && !cobrindo);
+    }
+    addEventListener("scroll", avaliar, { passive: true });
+    avaliar();
+  }
+
+  /* ---------- Início ---------- */
+  const iniciar = () => {
+    aplicarConfig();
+    initHeader();
+    initMenu();
+    initSpy();
+    initReveal();
+    initAcc();
+    initFlutua();
+  };
+
+  doc.readyState === "loading"
+    ? doc.addEventListener("DOMContentLoaded", iniciar)
+    : iniciar();
+})();
