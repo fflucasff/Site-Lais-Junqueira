@@ -26,9 +26,8 @@ const CONFIG = {
   instagram: "https://www.instagram.com/dra.laisjunqueira/",
 };
 
-/* Analytics — desativado. Preencha um ID para ativar.
-   Nenhum script de terceiro é carregado enquanto estiverem vazios.
-   Os eventos enviados não contêm dados de saúde nem identificadores pessoais. */
+/* GA4/GTM permanecem desativados. Não preencher sem integrar consentimento.
+   Clarity é gerenciado separadamente no fim deste arquivo. */
 const ANALYTICS = {
   GA4_ID: "",
   GTM_ID: "",
@@ -284,4 +283,119 @@ const ANALYTICS = {
   doc.readyState === "loading"
     ? doc.addEventListener("DOMContentLoaded", iniciar)
     : iniciar();
+})();
+
+/* Clarity: somente na home de produção, após escolha explícita.
+   Sem Identify, tags clínicas, eventos personalizados ou compartilhamento publicitário.
+   Não reutilizar este módulo em formulários, prontuários ou páginas de pacientes. */
+(() => {
+  "use strict";
+  const KEY = "lj-analytics-consent-v1";
+  const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
+  const hostOK = ["dralaisjunqueira.com.br", "www.dralaisjunqueira.com.br"].includes(location.hostname);
+  const home = ["/", "/index.html"].includes(location.pathname);
+  let loaded = false;
+  let choice = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && ["granted", "denied"].includes(saved.value) &&
+        Date.now() >= saved.at && Date.now() - saved.at < MAX_AGE) choice = saved.value;
+  } catch (_) { /* Armazenamento indisponível: perguntar sem rastrear. */ }
+
+  function loadClarity() {
+    // URLs com parâmetros não são gravadas: podem conter dados pessoais.
+    if (loaded || choice !== "granted" || !hostOK || !home ||
+        location.protocol !== "https:" || location.search) return;
+    loaded = true;
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.clarity.ms/tag/zpnz77jxky";
+    document.head.appendChild(script);
+  }
+
+  function clearCookies() {
+    for (const name of ["_clck", "_clsk"]) {
+      for (const domain of ["", location.hostname, ".dralaisjunqueira.com.br"]) {
+        document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax" +
+          (domain ? "; domain=" + domain : "");
+      }
+    }
+  }
+
+  function init() {
+    const footer = document.querySelector(".rodape");
+    if (!footer) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      .lj-consent{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:10000;
+        max-width:680px;margin-inline:auto;padding:20px;background:#fbf8f5;color:#292421;
+        border:1px solid #b9aaa0;border-radius:12px;box-shadow:0 4px 28px #0002;
+        max-height:80dvh;overflow:auto;font:14px/1.6 sans-serif}
+      .lj-consent[hidden]{display:none}
+      .lj-consent p{margin:0 0 12px}.lj-consent a{text-decoration:underline;color:inherit}
+      .lj-consent__actions{display:flex;gap:10px;flex-wrap:wrap}
+      .lj-consent button,.lj-preferences{min-height:44px;padding:10px 16px;border:1px solid #75665c;
+        border-radius:6px;background:#fff;color:#292421;cursor:pointer;font:inherit}
+      .lj-consent button:focus-visible,.lj-preferences:focus-visible{outline:3px solid #805739;outline-offset:3px}
+      .lj-preferences{display:block;margin:20px auto}
+      body.lj-consent-open [data-flutua]{visibility:hidden}
+      @media(max-width:420px){.lj-consent__actions button{flex:1 1 100%}}
+    `;
+    document.head.appendChild(style);
+    const panel = document.createElement("section");
+    panel.className = "lj-consent";
+    panel.setAttribute("aria-label", "Preferências de análise de navegação");
+    panel.setAttribute("data-clarity-mask", "true");
+    panel.hidden = true;
+    panel.innerHTML = '<p>Com sua autorização, usamos Microsoft Clarity para analisar cliques, rolagem e reproduções de navegação e melhorar o site. Recusar não impede o agendamento. <a href="./privacidade.html">Política de privacidade</a>.</p><div class="lj-consent__actions"><button type="button" data-choice="granted">Aceitar análise</button><button type="button" data-choice="denied">Recusar análise</button><button type="button" data-close>Fechar</button></div>';
+    document.body.appendChild(panel);
+    const preferences = document.createElement("button");
+    preferences.type = "button";
+    preferences.className = "lj-preferences";
+    preferences.textContent = "Preferências de privacidade";
+    footer.appendChild(preferences);
+    function show(focus) {
+      panel.hidden = false;
+      document.body.classList.add("lj-consent-open");
+      if (focus) panel.querySelector("button").focus();
+    }
+    function hide() {
+      panel.hidden = true;
+      document.body.classList.remove("lj-consent-open");
+    }
+    preferences.addEventListener("click", () => show(true));
+    panel.querySelector("[data-close]").addEventListener("click", () => { hide(); preferences.focus(); });
+    panel.addEventListener("keydown", e => {
+      if (e.key === "Escape") { hide(); preferences.focus(); }
+    });
+    panel.querySelectorAll("[data-choice]").forEach(button => {
+      button.addEventListener("click", () => {
+        choice = button.dataset.choice;
+        try { localStorage.setItem(KEY, JSON.stringify({ value: choice, at: Date.now() })); } catch (_) {}
+        hide();
+        preferences.focus();
+        if (choice === "granted") loadClarity();
+        else {
+          if (loaded && window.clarity) {
+            window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+            window.clarity("stop");
+          }
+          clearCookies();
+          // Retira também o runtime da página. Se a preferência não puder ser salva,
+          // a próxima carga volta ao estado sem consentimento.
+          if (loaded) location.reload();
+        }
+      });
+    });
+    window.addEventListener("storage", e => {
+      if (e.key === KEY || e.key === null) location.reload();
+    });
+    if (choice === null) show(false);
+    loadClarity();
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();
