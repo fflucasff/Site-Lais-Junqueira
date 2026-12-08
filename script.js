@@ -341,8 +341,13 @@ const ANALYTICS = {
       .lj-consent[hidden]{display:none}
       .lj-consent p{margin:0 0 12px}.lj-consent a{text-decoration:underline;color:inherit}
       .lj-consent__actions{display:flex;gap:10px;flex-wrap:wrap}
-      .lj-consent button,.lj-preferences{min-height:44px;padding:10px 16px;border:1px solid #624C35;
+      .lj-consent button{min-height:44px;padding:10px 16px;border:1px solid #624C35;
         border-radius:6px;background:#fff;color:#2C2520;cursor:pointer;font:inherit}
+      /* Controle secundario: discreto, mas com area de toque de 44px. */
+      .lj-preferences{min-height:44px;padding:10px 14px;border:0;background:none;
+        color:inherit;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.04em;
+        opacity:.72;text-decoration:underline;text-underline-offset:3px}
+      .lj-preferences:hover{opacity:1}
       .lj-consent button:focus-visible,.lj-preferences:focus-visible{outline:3px solid #624C35;outline-offset:3px}
       .lj-preferences{display:block;margin:20px auto}
       body.lj-consent-open [data-flutua]{visibility:hidden}

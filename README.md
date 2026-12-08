@@ -9,6 +9,36 @@ ou etapa de build. O GitHub guarda o código, o histórico e a documentação.
 
 ---
 
+## Resultados (antes e depois)
+
+A seção `#resultados` publica seis casos de pacientes diferentes. A estrutura segue o
+capítulo XII do Manual de Publicidade Médica do CFM, que **não permite** antes e depois
+isolado e exige quatro elementos juntos:
+
+1. apresentação da condição tratada e de que o médico é o profissional adequado;
+2. imagens de antes de pelo menos quatro pacientes diferentes;
+3. imagens de depois dos mesmos pacientes;
+4. descrição de possíveis resultados insatisfatórios e complicações.
+
+Os quatro estão na seção. As imagens receberam apenas redimensionamento e compressão:
+sem filtro, sem retoque, sem suavização de pele e sem ajuste de iluminação, como a norma
+determina.
+
+**Condições que precisam continuar verdadeiras:**
+
+- Autorização de uso de imagem assinada por cada paciente, revogável a qualquer tempo.
+  Se alguma for retirada, apague o `<figure class="caso">` correspondente.
+- Nenhuma identificação da paciente: sem nome, contato ou perfil.
+- Nenhuma imagem de mama, região glútea ou íntima.
+- Nada de vantagem ou desconto oferecido em troca da imagem.
+
+As legendas descrevem a região tratada e o que se observa, sem nomear o procedimento,
+porque isso é informação clínica que só a médica pode confirmar. Se ela quiser detalhar,
+edite o `<span>` de cada `figcaption`.
+
+Para tirar a seção do ar: apague o bloco `<section class="casos sec" id="resultados">` e
+os dois links `href="#resultados"` do menu e do rodapé.
+
 ## SEO
 
 O que está implementado, tudo com conteúdo visível e verificável:
