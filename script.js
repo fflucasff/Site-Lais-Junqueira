@@ -50,13 +50,10 @@ const ANALYTICS = {
   const $ = (s, r = doc) => r.querySelector(s);
   const $$ = (s, r = doc) => [...r.querySelectorAll(s)];
 
-  // rAF com rede de segurança: alguns webviews suspendem a produção de frames.
-  const proxFrame = (fn) => {
-    let feito = false;
-    const run = () => { if (!feito) { feito = true; fn(); } };
-    requestAnimationFrame(run);
-    setTimeout(run, 90);
-  };
+  // Lê uma medida do elemento para obrigar o navegador a recalcular o estilo.
+  // Sem isso, escrever duas alturas seguidas vira uma mudança só e a transição
+  // não chega a começar, então transitionend nunca dispara.
+  const forcaRecalculo = (el) => el.offsetHeight;
 
   /* ---------- Analytics (estrutura; inativa sem ID) ---------- */
   const track = (evento, dados = {}) => {
@@ -206,22 +203,30 @@ const ANALYTICS = {
     const btns = $$(".acc__item button");
     if (!btns.length) return;
 
+    // 320ms da transição em styles.css, com folga.
+    const FIM_TRANSICAO = 420;
+
     const fechar = (b) => {
       const p = doc.getElementById(b.getAttribute("aria-controls"));
       b.setAttribute("aria-expanded", "false");
       if (!p) return;
       if (reduz) { p.hidden = true; return; }
+      // Só esconde se o item ainda estiver fechado: um reabrir rápido
+      // chega antes desta transição terminar.
+      const esconder = () => {
+        if (b.getAttribute("aria-expanded") !== "false") return;
+        p.hidden = true;
+        p.style.height = "";
+      };
       p.style.height = `${p.scrollHeight}px`;
-      proxFrame(() => { p.style.height = "0px"; });
+      forcaRecalculo(p);
+      p.style.height = "0px";
       p.addEventListener("transitionend", function fim() {
         p.removeEventListener("transitionend", fim);
-        // Só esconde se o item ainda estiver fechado: um reabrir rápido
-        // chega antes desta transição terminar.
-        if (b.getAttribute("aria-expanded") === "false") {
-          p.hidden = true;
-          p.style.height = "";
-        }
+        esconder();
       });
+      // Rede de segurança para o caso de a transição não rodar.
+      setTimeout(esconder, FIM_TRANSICAO);
     };
 
     const abrir = (b) => {
@@ -230,12 +235,19 @@ const ANALYTICS = {
       if (!p) return;
       p.hidden = false;
       if (reduz) return;
+      // Devolve a altura para auto, senão o painel fica preso no valor em px
+      // e corta o texto se ele refluir (giro de tela, zoom, troca de fonte).
+      const soltar = () => {
+        if (b.getAttribute("aria-expanded") === "true") p.style.height = "";
+      };
       p.style.height = "0px";
-      proxFrame(() => { p.style.height = `${p.scrollHeight}px`; });
+      forcaRecalculo(p);
+      p.style.height = `${p.scrollHeight}px`;
       p.addEventListener("transitionend", function fim() {
         p.removeEventListener("transitionend", fim);
-        if (b.getAttribute("aria-expanded") === "true") p.style.height = "";
+        soltar();
       });
+      setTimeout(soltar, FIM_TRANSICAO);
     };
 
     btns.forEach((b) =>

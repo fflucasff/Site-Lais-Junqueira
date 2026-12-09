@@ -375,7 +375,9 @@ Se não retornar nada, o CSS que subiu está desatualizado.
 - [ ] Identificação “Médica · CRM-MG 97910” visível na página principal
 - [ ] Nenhuma menção a especialidade sem RQE confirmado
 - [ ] Nenhuma promessa de resultado, garantia ou superlativo
-- [ ] Sem antes/depois nem imagem de paciente
+- [ ] Antes e depois apenas na seção `#resultados`, com os quatro elementos do
+      capítulo XII juntos e autorização assinada de cada paciente. Fora dela,
+      nenhuma imagem de paciente
 - [ ] Links de WhatsApp apontando para o número correto, com mensagem neutra
 - [ ] Imagens novas convertidas para WebP com `width`/`height` e `alt` descritivo
 - [ ] `canonical`, `og:url`, `robots.txt` e `sitemap.xml` com a URL correta
@@ -385,10 +387,63 @@ Se não retornar nada, o CSS que subiu está desatualizado.
 - [ ] Trocar o `?v=` de `styles.css` e `script.js` nos dois HTML
 - [ ] Subir **todos** os arquivos, não só o index.html
 
+### Revisão de 9 de dezembro de 2026
+
+Produção conferida antes de alterar: `index.html` e `privacidade.html` no ar eram
+iguais, byte a byte, aos do commit `c6faa6c`, e `styles.css?v=` e `script.js?v=`
+também. Só o endereço sem a consulta de versão (`/styles.css`) ainda devolve uma
+cópia antiga do cache, o que não afeta o site, porque o HTML sempre pede a URL
+com `?v=`.
+
+**O que mudou**
+
+1. `.nota`, o aviso entre os atendimentos e a seção Pele Lapidada. Tinha o mesmo
+   corpo do texto dos cartões, 14,8px, e disputava atenção com o conteúdo. Passou
+   a um corpo próprio, de 12,8px no celular a 13,8px no desktop, com entrelinha de
+   1,6, espaçamento menor acima e medida de 60 caracteres. Como o corpo diminuiu, a
+   cor escureceu de `--ink-2` para `#615549` e o contraste subiu de 4,67:1 para
+   5,47:1 sobre o fundo `--sand`. A altura no celular caiu de 148px para 99px.
+2. `.ident`, o link do logo no cabeçalho, tinha 40px de altura em todos os
+   tamanhos, abaixo dos 44px de alvo de toque. Recebeu `min-height:44px`.
+3. Acordeão das dúvidas. A abertura e o fechamento escreviam as duas alturas em
+   quadros consecutivos via `requestAnimationFrame`. Quando o navegador agrupava
+   as duas escritas num quadro só, a transição não chegava a começar, logo
+   `transitionend` nunca disparava: o painel ficava preso numa altura fixa em px
+   e, ao fechar, continuava sem o atributo `hidden`, ou seja, visível para leitor
+   de tela e alcançável por Tab. Agora uma leitura de `offsetHeight` força o
+   recálculo entre as duas escritas, o que torna a transição determinística, e um
+   `setTimeout` de 420ms serve de rede de segurança caso ela não rode. O auxiliar
+   `proxFrame` saiu, porque ninguém mais o usava.
+
+**Testes**
+
+- Layout em 375px, 768px, 1280px e 1536px: sem rolagem horizontal, 22 imagens
+  carregadas, nenhum `alt` ausente, nenhum alvo de toque abaixo de 44px e nenhum
+  texto abaixo do mínimo de contraste do AA.
+- Acordeão no Chrome: cinco ciclos de abrir e fechar, mais reabertura rápida no
+  meio da transição e troca para outro item. Em todos, `hidden` e a altura inline
+  terminaram no estado certo e só um item ficou aberto.
+- Menu do celular: abre, fecha, muda o `aria-label`, prende o foco e fecha no Esc.
+- Âncoras internas: as 34 resolvem. Todo `target="_blank"` leva `rel` com `noopener`.
+- JSON-LD válido, com Physician, MedicalBusiness, WebSite e FAQPage.
+- Console sem erros na página principal e em `privacidade.html`.
+- Conteúdo: nenhum travessão, nenhuma menção a especialidade ou RQE, identificação
+  `CRM-MG 97910` presente, endereço da Clínica Bem Star e atendimento online
+  mantidos.
+
+Observação de método: o painel de pré-visualização do app estrangula temporizadores
+e suspende quadros quando está oculto, o que falseia qualquer medição de transição.
+Medidas de tempo foram feitas no Chrome.
+
 ### Reverter uma publicação
 
 Restaure em `public_html` o backup da versão anterior, inclusive o `.htaccess`,
-ou extraia o ZIP da última versão funcional. Mova para fora da raiz pública os
+ou extraia o ZIP da última versão funcional. Qualquer commit já publicado vira um
+pacote de retorno, porque o que sobe é exatamente o que o `git archive` gera:
+
+```powershell
+git archive --format=zip --output=../rollback-c6faa6c.zip c6faa6c
+``` Mova para fora da raiz pública os
 arquivos que existam somente na versão revertida. Se o apontamento web mudou
 durante a migração e for a causa da falha, restaure apenas os registros web
 anotados. Limpe o cache da hospedagem ou CDN e confira o domínio, as páginas,
