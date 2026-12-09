@@ -278,6 +278,122 @@ CRM. Vale revisar e corrigir essa postagem, que é uma pendência do perfil, nã
 
 ---
 
+## Página de links (/links/)
+
+`links/index.html` é a página da bio do Instagram, no lugar do Linktree. Fica em
+`https://dralaisjunqueira.com.br/links/` e é independente: todo o CSS está embutido
+no próprio arquivo, porque a página é pequena e assim abre numa requisição só, que é
+o que importa em algo aberto pela bio.
+
+Imagens, ícones e o módulo de consentimento vêm do site principal por caminho
+relativo (`../assets/...`, `../consentimento.js`). Nada é duplicado. Se a pasta
+mudar de lugar, esses caminhos precisam mudar junto.
+
+Apache serve `index.html` por padrão e acrescenta a barra final sozinho, então
+`/links` e `/links/` levam à mesma página.
+
+**Foto escolhida: `retrato-luz`.** Das quatro aprovadas, duas (`retrato-apresenta`
+e `retrato-consulta`) são composições horizontais, montadas em volta da mesa, do
+notebook e da prateleira: num quadro estreito o cenário é cortado e o resultado fica
+confuso. `retrato-sobrio` é quadrada e não tem versão vertical. `retrato-luz` é a
+única feita de pé, com a janela e a cortina formando linhas verticais, fundo limpo e
+sobra de enquadramento acima da cabeça, então aguenta o corte 3:4 sem perder a
+pessoa. A luz quente dela também combina com `--bg` e `--gold`.
+
+Os três botões cabem acima da dobra num celular de 375x812, com o principal
+começando aos 428px.
+
+### Clarity em /links/
+
+Foi instalado, com uma diferença deliberada: **a página não exibe o aviso sozinha.**
+
+O motivo é que `/links/` é página de passagem, aberta pela bio do Instagram para um
+toque e pronto. Um painel de consentimento cobrindo os botões atrapalharia a única
+coisa que ela faz. Então, lá:
+
+- se já houver autorização registrada neste navegador, o Clarity carrega normalmente;
+- se não houver, nada é carregado e nada é perguntado;
+- o botão “Preferências de privacidade”, no rodapé, abre o mesmo painel para quem
+  quiser aceitar ou recusar ali.
+
+Vale saber o efeito: como a maioria de quem chega por `/links/` nunca passou pela home,
+boa parte não terá autorização registrada, então **o volume de dados dessa página será
+pequeno**. Se preferir perguntar também ali, basta acrescentar `"/links/"` à constante
+`PERGUNTA` em `consentimento.js`.
+
+O projeto Clarity é o mesmo (`zpnz77jxky`), o registro da escolha é o mesmo
+(`lj-analytics-consent-v1` em `localStorage`, válido para todo o domínio) e o
+mecanismo é o mesmo arquivo. Não existe segunda configuração.
+
+### consentimento.js
+
+O módulo saiu de `script.js` e virou arquivo próprio, carregado pelas três páginas.
+Antes ele vivia no fim do `script.js`, que a página de links não tem motivo para
+carregar inteiro. Duas constantes controlam onde ele age:
+
+- `PAGINAS`: onde o Clarity pode carregar. Hoje `/`, `/index.html`, `/links/` e
+  `/links/index.html`.
+- `PERGUNTA`: onde o aviso aparece sozinho. Hoje `/`, `/index.html` e
+  `/privacidade.html`, que é o que já valia antes.
+
+O link da política dentro do painel virou absoluto (`/privacidade.html`). Relativo,
+ele apontaria para `/links/privacidade.html` e daria 404.
+
+## Google: o resultado que abria a política de privacidade
+
+Investigado em 9 de dezembro de 2026. **Não há defeito no site.** O que existe é um
+problema maior: o domínio não está no índice do Google.
+
+**O que foi conferido**
+
+| Verificação | Resultado |
+| --- | --- |
+| `https://dralaisjunqueira.com.br/` | 200, sem nenhum redirecionamento |
+| `canonical` da home | `https://dralaisjunqueira.com.br/` |
+| `canonical` da política | `https://dralaisjunqueira.com.br/privacidade.html` |
+| `meta refresh` | não existe em nenhuma das páginas |
+| Redirecionamento em JavaScript | nenhum. `location` não é alterado |
+| `.htaccess` | só `www` para sem `www` e cabeçalhos de cache |
+| Cabeçalho `Location` na home | não existe |
+| `robots.txt` | `Allow: /`, com o sitemap declarado |
+| `sitemap.xml` | as três URLs, com a home em prioridade 1.0 |
+| Links internos na home | 1 para a política, 1 para a raiz |
+
+**O que a busca mostra**
+
+`site:dralaisjunqueira.com.br` não devolve nenhum documento. Procurar
+`"Dra. Laís Junqueira"` devolve Instagram e Facebook, e nenhuma página do domínio.
+Ou seja, não existe resultado do site no Google para ser clicado.
+
+O Search Console confirma: a conta não tem nenhuma propriedade cadastrada. O site
+nunca foi adicionado, nunca foi verificado e o sitemap nunca foi enviado.
+
+**Explicação mais provável para o que foi visto**
+
+Sem resultado do site no Google, o que leva direto à política é quase certamente a
+sugestão do próprio navegador. `privacidade.html` foi aberta várias vezes nos testes
+recentes, e o campo de busca do celular sugere endereços do histórico junto com os
+resultados da pesquisa. Vale repetir o teste num navegador anônimo, onde não há
+histórico, para confirmar.
+
+**O que precisa ser feito, e só a titular da conta pode fazer**
+
+1. Adicionar a propriedade no Search Console e verificar a posse.
+2. Enviar `https://dralaisjunqueira.com.br/sitemap.xml`.
+3. Inspecionar a URL da home e pedir indexação.
+
+A atualização do que aparece na busca depende de o Google rastrear o site de novo.
+Isso leva tempo, não tem prazo definido e pedir indexação não garante que a página
+entre no índice nem em que posição.
+
+**Ponto solto que atrapalha**
+
+A versão antiga no GitHub Pages continua no ar em
+`https://fflucasff.github.io/Site-Lais-Junqueira/`, servindo um build anterior com
+`canonical` apontando para o próprio endereço do github.io. É conteúdo duplicado
+competindo com o domínio. Ainda não está indexado, mas convém encerrar em
+**Settings → Pages → Unpublish site** antes que esteja.
+
 ## Publicação na Hostinger
 
 ### Requisitos
@@ -295,9 +411,12 @@ Na raiz do repositório, use um commit que já passou pelas verificações abaix
 O comando inclui os arquivos públicos na raiz do pacote, inclusive `.htaccess`.
 
 ```powershell
-git archive --format=zip --output=../site-lais-junqueira-hostinger.zip HEAD -- .htaccess index.html privacidade.html styles.css script.js robots.txt sitemap.xml assets
+git archive --format=zip --output=../site-lais-junqueira-hostinger.zip HEAD -- .htaccess index.html privacidade.html styles.css script.js consentimento.js robots.txt sitemap.xml assets links
 tar -tf ../site-lais-junqueira-hostinger.zip
 ```
+
+A pasta `links` entra inteira e vira `public_html/links/index.html`. `consentimento.js`
+fica na raiz, ao lado de `script.js`: as três páginas o carregam.
 
 ### Publicar e verificar
 
@@ -384,7 +503,8 @@ Se não retornar nada, o CSS que subiu está desatualizado.
 - [ ] Testar menu, FAQ e CTA no celular; navegar a página inteira pelo teclado
 - [ ] Nenhum travessão longo ou médio como pontuação; usar vírgula, dois-pontos ou frases separadas
 - [ ] Cartão de localização com nome, endereço, link do mapa e CTA separados
-- [ ] Trocar o `?v=` de `styles.css` e `script.js` nos dois HTML
+- [ ] Trocar o `?v=` de `styles.css`, `script.js` e `consentimento.js` nas três páginas
+- [ ] Abrir `/links/` direto e conferir os três botões, a foto e o monograma
 - [ ] Subir **todos** os arquivos, não só o index.html
 
 ### Revisão de 9 de dezembro de 2026
